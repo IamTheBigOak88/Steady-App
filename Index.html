@@ -1,0 +1,2691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Steady — Personal Agency Through Intentional Progress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #F5F3EB;
+    --surface: #FFFFFF;
+    --surface-subtle: #E9E8DE;
+    --forest: #203B32;
+    --citron: #C9E67E;
+    --sage: #94A69A;
+    --terracotta: #D98257;
+    --text: #203B32;
+    --text-sub: #52675B;
+    --border: #D8DDD2;
+    --success: #387A58;
+    --attention: #D4A349;
+    --error: #B95656;
+    --nav-bg: rgba(245, 243, 235, 0.94);
+  }
+
+  [data-theme="dark"] {
+    --bg: #14251F;
+    --surface: #203B32;
+    --surface-subtle: #2C453A;
+    --text: #F5F3EB;
+    --text-sub: #B4C4B8;
+    --border: #3B5145;
+    --nav-bg: rgba(20, 37, 31, 0.94);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  button, input, select { font-family: inherit; color: inherit; }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  .app-shell { max-width: 520px; margin: 0 auto; padding: 14px 20px 104px; min-height: 100vh; }
+
+  .top-header {
+    position: sticky; top: 10px; z-index: 20;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 12px 16px; margin-bottom: 18px;
+  }
+  .header-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .brand-mark { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+  .brand-badge {
+    width: 24px; height: 24px; border-radius: 6px; background: var(--forest); color: var(--citron);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .pill-meta { font-size: 12px; font-weight: 600; color: var(--text-sub); background: var(--surface-subtle); padding: 3px 8px; border-radius: 8px; }
+  .progress-track { width: 100%; height: 6px; background: var(--surface-subtle); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--citron); transition: width 0.45s ease; }
+
+  .btn-primary {
+    background: var(--citron); color: var(--forest);
+    border: 1px solid rgba(32, 59, 50, 0.14); border-radius: 12px;
+    padding: 12px 18px; min-height: 48px; font-size: 14px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary:disabled { opacity: 0.45; cursor: default; }
+  .btn-secondary {
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 14px; min-height: 44px; font-size: 13px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-ghost {
+    background: transparent; color: var(--text-sub);
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 7px 11px; min-height: 38px; font-size: 12px; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .icon-btn {
+    width: 32px; height: 32px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text-sub);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+  }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  .card-subtle { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+  .panel-forest {
+    position: relative; overflow: hidden; background: #203B32; color: #F5F3EB;
+    border: 1px solid rgba(201, 230, 126, 0.22); border-radius: 20px; padding: 20px; margin-bottom: 16px;
+  }
+  .panel-forest .panel-content { position: relative; z-index: 2; }
+  .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; display: inline-flex; align-items: center; gap: 6px; }
+  .screen-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 32px; line-height: 1.15; margin: 4px 0 6px; font-weight: 400; }
+  .section-title { font-size: 17px; font-weight: 700; margin: 18px 0 10px; display: flex; justify-content: space-between; align-items: center; }
+
+  .habit-row { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 10px; }
+  .habit-row.completed { border-color: var(--success); background: rgba(201, 230, 126, 0.14); }
+  .habit-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .cat-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 600; color: var(--text-sub); background: var(--surface-subtle); padding: 3px 8px; border-radius: 6px; margin-bottom: 6px; }
+  .habit-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .link-badge {
+    display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 600;
+    color: var(--success); background: rgba(56, 122, 88, 0.12); padding: 2px 8px; border-radius: 6px;
+  }
+
+  .seg-bar { display: flex; gap: 4px; margin: 10px 0 12px; }
+  .seg-cell { flex: 1; height: 7px; border-radius: 4px; background: var(--surface-subtle); }
+  .seg-cell.filled { background: var(--citron); }
+
+  .chip-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+  .chip {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-sub);
+    border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .chip.active { background: var(--forest); color: #F5F3EB; border-color: var(--forest); }
+  [data-theme="dark"] .chip.active { background: var(--citron); color: var(--forest); border-color: var(--citron); }
+
+  .outcome-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .outcome-btn {
+    border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text);
+    border-radius: 10px; padding: 9px 10px; font-size: 12px; font-weight: 600; text-align: left; cursor: pointer;
+  }
+  .outcome-btn.selected { border-color: var(--forest); background: rgba(201, 230, 126, 0.25); font-weight: 700; }
+
+  label.field-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin: 10px 0 5px; }
+  input.field-input, select.field-input {
+    width: 100%; background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; font-size: 14px; min-height: 46px;
+  }
+
+  .settings-btn {
+    width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px; margin-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; min-height: 56px;
+  }
+
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--nav-bg);
+    backdrop-filter: blur(8px); border-top: 1px solid var(--border);
+    display: flex; justify-content: center; z-index: 30;
+  }
+  .bottom-nav-inner { width: 100%; max-width: 520px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 12px 12px; }
+  .nav-btn {
+    background: none; border: none; cursor: pointer; color: var(--text-sub);
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 600; min-height: 48px; justify-content: center;
+  }
+  .nav-btn.active { color: var(--text); font-weight: 700; }
+  .nav-indicator { width: 22px; height: 3px; border-radius: 2px; background: transparent; }
+  .nav-btn.active .nav-indicator { background: var(--citron); }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(20, 37, 31, 0.58);
+    display: flex; align-items: flex-end; justify-content: center; z-index: 50; padding: 12px;
+  }
+  .modal-sheet {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 20px; padding: 20px; width: 100%; max-width: 500px; max-height: 86vh; overflow-y: auto;
+  }
+
+  .toast {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+    background: var(--forest); color: #F5F3EB; border: 1px solid rgba(201, 230, 126, 0.35);
+    border-radius: 12px; padding: 10px 16px; font-size: 13px; font-weight: 600;
+    z-index: 60; display: flex; align-items: center; gap: 12px; max-width: 92vw;
+  }
+  .toast button { background: var(--citron); color: var(--forest); border: none; border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+  .chart-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 86px; margin-top: 12px; }
+  .chart-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .chart-bar { width: 100%; border-radius: 6px; background: var(--surface-subtle); min-height: 6px; }
+  .chart-bar.has-pts { background: var(--citron); }
+  .chart-bar.today { outline: 2px solid var(--terracotta); outline-offset: 1px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div id="app" class="app-shell"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_PREFIX = "steady:";
+  const IDB_NAME = "SteadyDB";
+  const IDB_STORE = "state";
+  const SEASON_WEEKS = 8;
+  const QUICK_WIN_STEP = 75;
+  const STEADY_WEEK_THRESHOLD = 60;
+  const STEADY_WEEK_BONUS = 20;
+
+  const CATEGORY_META = {
+    movement: { label: "Movement", color: "#387A58" },
+    workout:  { label: "Strength & Training", color: "#D98257" },
+    food:     { label: "Nutrition & Hydration", color: "#D4A349" },
+    recovery: { label: "Sleep & Recovery", color: "#52675B" },
+    fun:      { label: "Play & Outdoors", color: "#203B32" }
+  };
+
+  const GOAL_OPTIONS = [
+    { id: "energy", label: "Build steady daily energy" },
+    { id: "strength", label: "Move more & feel physically capable" },
+    { id: "recovery", label: "Sleep deeper & recover from stress" },
+    { id: "posture", label: "Ease desk stiffness & build mobility" }
+  ];
+
+  const ACTIVITY_OPTIONS = [
+    { id: "starter", label: "Starting fresh — mostly sedentary right now" },
+    { id: "light", label: "Lightly active — 1–2 intentional sessions a week" },
+    { id: "moderate", label: "Moderately active — 3+ sessions a week" }
+  ];
+
+  const AGE_OPTIONS = [
+    { id: "unspecified", label: "Prefer not to say" },
+    { id: "18-29", label: "18 – 29" },
+    { id: "30-44", label: "30 – 44" },
+    { id: "45-59", label: "45 – 59" },
+    { id: "60+", label: "60+" }
+  ];
+
+  const QUICK_WIN_PRESETS = [
+    "Guilt-free lazy evening with zero chores",
+    "Specialty coffee or pastry saved for milestone days",
+    "1 uninterrupted hour for a book, game, or album",
+    "Favourite takeaway dinner without cooking"
+  ];
+
+  const OUTCOME_OPTIONS = [
+    { id: "better", label: "Noticeably better", summary: "Energy & ease are clearly up" },
+    { id: "steadier", label: "Slightly steadier", summary: "Subtle improvement in daily rhythm" },
+    { id: "same", label: "About the same", summary: "Holding steady without backsliding" },
+    { id: "heavy", label: "Having a heavy week", summary: "High load — prioritizing gentle pacing" }
+  ];
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function localDateStr(dateObj = new Date()) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const d = String(dateObj.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function addDaysToDateStr(baseStr, offsetDays) {
+    const [y, m, d] = (baseStr || localDateStr()).split("-").map(Number);
+    return localDateStr(new Date(y, (m || 1) - 1, (d || 1) + (offsetDays || 0)));
+  }
+
+  function daysBetween(startStr, endStr) {
+    if (!startStr || !endStr) return 0;
+    const [sy, sm, sd] = startStr.split("-").map(Number);
+    const [ey, em, ed] = endStr.split("-").map(Number);
+    return Math.max(0, Math.floor((Date.UTC(ey, em - 1, ed) - Date.UTC(sy, sm - 1, sd)) / 86400000));
+  }
+
+  function formatDisplayDate(dateStr) {
+    const [y, m, d] = (dateStr || localDateStr()).split("-").map(Number);
+    return new Date(y, (m || 1) - 1, d || 1).toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+  }
+
+  function getWeekdayNarrow(dateStr) {
+    const [y, m, d] = (dateStr || localDateStr()).split("-").map(Number);
+    return new Date(y, (m || 1) - 1, d || 1).toLocaleDateString(undefined, { weekday: "narrow" });
+  }
+
+  function readStorage(key, fallback) {
+    try {
+      const raw = localStorage.getItem(STORAGE_PREFIX + key);
+      return raw === null ? fallback : JSON.parse(raw);
+    } catch (e) { return fallback; }
+  }
+
+  function writeStorage(key, val) {
+    try { localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  // ---------- IndexedDB Mirror ----------
+  function openSteadyIDB() {
+    return new Promise((resolve, reject) => {
+      if (typeof indexedDB === "undefined") { reject(new Error("No IDB")); return; }
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function writeSnapshotToIDB(snapshot) {
+    try {
+      const db = await openSteadyIDB();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).put(snapshot, "seasonSnapshot");
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+    } catch (e) {}
+  }
+
+  async function readSnapshotFromIDB() {
+    try {
+      const db = await openSteadyIDB();
+      const data = await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, "readonly");
+        const req = tx.objectStore(IDB_STORE).get("seasonSnapshot");
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+      db.close();
+      return data;
+    } catch (e) { return null; }
+  }
+
+  function pickRandom(arr, n, excludeTitles = new Set()) {
+    const filtered = arr.filter(x => !excludeTitles.has(x.title));
+    const pool = (filtered.length >= n ? filtered : arr).slice();
+    const out = [];
+    while (out.length < n && pool.length) {
+      out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    }
+    return out;
+  }
+
+  function getSmallerWinPoints(fullPoints) {
+    return Number(fullPoints) >= 15 ? 5 : 3;
+  }
+
+  function getEffortTierLabel(points) {
+    const p = Number(points) || 10;
+    if (p >= 15) return "High-effort · 15 pts";
+    if (p <= 5) return "Micro-habit · 5 pts";
+    return "Standard anchor · 10 pts";
+  }
+
+  function getCalibrationSpecs(activity = "light") {
+    if (activity === "starter") return { steps: "3,500", walkMin: 15, longWalkMin: 25, mobilityMin: 10, workoutMin: 20, weeklyMoveMin: 75, weeklyMobMin: 40, weeklyWorkouts: 2 };
+    if (activity === "moderate") return { steps: "6,500", walkMin: 30, longWalkMin: 40, mobilityMin: 20, workoutMin: 40, weeklyMoveMin: 150, weeklyMobMin: 75, weeklyWorkouts: 4 };
+    return { steps: "5,000", walkMin: 25, longWalkMin: 30, mobilityMin: 15, workoutMin: 30, weeklyMoveMin: 120, weeklyMobMin: 60, weeklyWorkouts: 3 };
+  }
+
+  function getAnchorThemes(activity = "light") {
+    const s = getCalibrationSpecs(activity);
+    return [
+      {
+        id: "steps", label: "Daily Walking & Steps",
+        desc: `Calibrated to ${s.steps} steps (10 pts) & ${s.longWalkMin}-min brisk walks (15 pts).`,
+        category: "movement", linkTag: "steps",
+        variations: [
+          { title: `Reach ${s.steps} steps across the day`, points: 10 },
+          { title: `Take a ${s.longWalkMin}-minute brisk walk outdoors`, points: 15 },
+          { title: "Walk for 15 minutes right after a meal", points: 10 },
+          { title: "Take one phone call or audio listen while walking", points: 10 },
+          { title: `Explore a ${s.longWalkMin}-minute walking route somewhere new`, points: 15 }
+        ]
+      },
+      {
+        id: "water", label: "Consistent Hydration",
+        desc: "Rotates morning hydration (5 pts) and full daily targets (10 pts).",
+        category: "food", linkTag: "water",
+        variations: [
+          { title: "Drink a full glass of water within 30 minutes of waking", points: 5 },
+          { title: "Reach your personal daily water target", points: 10 },
+          { title: "Fill and finish two full water bottles before dinner", points: 10 },
+          { title: "Swap one sugary or extra caffeinated drink for water", points: 5 }
+        ]
+      },
+      {
+        id: "mobility", label: "Mobility & Desk Reset",
+        desc: `Calibrated to ${s.mobilityMin}-minute spine, hip & posture sessions (10–15 pts).`,
+        category: "recovery", linkTag: "mobility",
+        variations: [
+          { title: `Complete ${s.mobilityMin} minutes of gentle spine and hip mobility`, points: 10 },
+          { title: "Take three 5-minute standing stretch breaks between work blocks", points: 10 },
+          { title: `Spend ${s.mobilityMin + 5} minutes stretching on the floor before evening`, points: 15 },
+          { title: "Do a 10-minute upper-back and neck release routine after work", points: 10 }
+        ]
+      },
+      {
+        id: "workouts", label: "Intentional Strength & Training",
+        desc: `Calibrated to ${s.workoutMin}-minute resistance sessions (15 pts) & starter circuits (10 pts).`,
+        category: "workout", linkTag: "workouts",
+        variations: [
+          { title: `Complete a ${s.workoutMin}-minute strength or resistance session`, points: 15 },
+          { title: `Do a ${Math.max(15, s.workoutMin - 10)}-minute bodyweight circuit at home`, points: 15 },
+          { title: "Put on training gear and complete 2 focused working sets", points: 10 },
+          { title: `Complete a ${s.workoutMin}-minute lower-body or core session`, points: 15 }
+        ]
+      },
+      {
+        id: "sleep", label: "Evening Wind-Down & Sleep",
+        desc: "Rotates screen curfews (10 pts), bedroom prep (5 pts), and 7.5+ hr sleep targets (10 pts).",
+        category: "recovery", linkTag: "sleep",
+        variations: [
+          { title: "Follow a 30-minute screen-free wind-down before bed", points: 10 },
+          { title: "Protect at least 7.5 hours of sleep opportunity tonight", points: 10 },
+          { title: "Dim lights and park your phone outside the bedroom 30 min early", points: 10 },
+          { title: "Write tomorrow's top 3 priorities so your mind can switch off", points: 5 }
+        ]
+      }
+    ];
+  }
+
+  function getCalibratedPools(activity = "light") {
+    const s = getCalibrationSpecs(activity);
+    return {
+      dailyPool: [
+        { title: `Reach ${s.steps} steps across the day`, category: "movement", points: 10, linkTag: "steps" },
+        { title: `Take a ${s.longWalkMin}-minute brisk walk outdoors`, category: "movement", points: 15, linkTag: "steps" },
+        { title: "Take a 5-minute movement reset between tasks", category: "movement", points: 5 },
+        { title: "Reach your personal daily water target", category: "food", points: 10, linkTag: "water" },
+        { title: "Include whole vegetables or fruit in two meals", category: "food", points: 10, linkTag: "fruit" },
+        { title: "Eat one meal away from screens and devices", category: "food", points: 5 },
+        { title: `Complete a ${s.workoutMin}-minute strength or home workout`, category: "workout", points: 15, linkTag: "workouts" },
+        { title: `Complete ${s.mobilityMin} minutes of mobility and stretching`, category: "recovery", points: 10, linkTag: "mobility" },
+        { title: "Follow a 30-minute screen-free wind-down before bed", category: "recovery", points: 10, linkTag: "sleep" },
+        { title: "Step outside into natural daylight for 20 minutes", category: "fun", points: 10 },
+        { title: "Do 20 minutes of movement purely for enjoyment", category: "fun", points: 15 }
+      ],
+      weeklyPool: [
+        { title: "Hit your step or walking goal on 4 days", category: "movement", points: 25, format: "xofy", target: 4, linkTag: "steps" },
+        { title: `Accumulate ${s.weeklyMoveMin} minutes of intentional movement`, category: "movement", points: 30, format: "total", target: s.weeklyMoveMin, step: 25, linkTag: "steps" },
+        { title: `Complete ${s.weeklyWorkouts} structured workouts this week`, category: "workout", points: 30, format: "repeated", target: s.weeklyWorkouts, linkTag: "workouts" },
+        { title: `Accumulate ${s.weeklyMobMin} minutes of mobility across the week`, category: "recovery", points: 25, format: "total", target: s.weeklyMobMin, step: 15, linkTag: "mobility" },
+        { title: "Hit your water target on 5 out of 7 days", category: "food", points: 25, format: "xofy", target: 5, linkTag: "water" },
+        { title: "Prepare 3 balanced home meals", category: "food", points: 25, format: "repeated", target: 3 },
+        { title: "Follow your bedtime wind-down on 4 nights", category: "recovery", points: 25, format: "xofynights", target: 4, linkTag: "sleep" },
+        { title: "Spend at least 60 minutes outdoors unplugged", category: "fun", points: 20, format: "single", target: 1 }
+      ]
+    };
+  }
+
+  function buildTailoredMilestones(profile, anchorIds) {
+    const goal = profile?.goal || "energy";
+    const primaryAnchor = (anchorIds && anchorIds[0]) || "steps";
+    const map = {
+      energy: [
+        { name: "Steady Start", points: 250, reward: "Fresh insulated bottle or morning pour-over setup" },
+        { name: "Mid-Season Momentum", points: 550, reward: "Half-day unplugged nature walk & brunch" },
+        { name: "Season Finale", points: 900, reward: "Weekend day-trip or restorative spa session" }
+      ],
+      strength: [
+        { name: "Steady Start", points: 250, reward: "Upgraded training socks, chalk, or mobility ball" },
+        { name: "Mid-Season Momentum", points: 550, reward: "Sports massage or new activewear piece" },
+        { name: "Season Finale", points: 900, reward: "New running/training shoes or kettlebell upgrade" }
+      ],
+      recovery: [
+        { name: "Steady Start", points: 250, reward: "New hardcover book & herbal evening tea" },
+        { name: "Mid-Season Momentum", points: 550, reward: "Sauna / float session or linen pillow upgrade" },
+        { name: "Season Finale", points: 900, reward: "Full guilt-free rest day & favourite dinner out" }
+      ],
+      posture: [
+        { name: "Steady Start", points: 250, reward: "Cork massage ball or desk timer" },
+        { name: "Mid-Season Momentum", points: 550, reward: "60-minute deep-tissue physio or massage" },
+        { name: "Season Finale", points: 900, reward: "Ergonomic workspace upgrade or yoga retreat pass" }
+      ]
+    };
+    const base = (map[goal] || map.energy).map(t => ({ ...t }));
+    if (primaryAnchor === "water") base[0].reward = "Insulated stainless water bottle you enjoy carrying";
+    return base;
+  }
+
+  function synthesizeLocalGuide(task) {
+    const tag = task?.linkTag || "";
+    const titleLower = (task?.title || "").toLowerCase();
+    if (tag === "sleep" || titleLower.includes("wind-down") || titleLower.includes("bed") || titleLower.includes("sleep") || titleLower.includes("screen")) {
+      return {
+        why: "Bright screen light and late scrolling keep cortisol elevated and delay natural melatonin release, fragmenting deep sleep even when total hours look adequate.",
+        routine: [
+          "Set a gentle alarm 35 minutes before your target bedtime.",
+          "Plug your phone in across the room and switch to warm lamp light.",
+          "Spend 15–20 minutes reading paper pages, stretching, or writing tomorrow's top 3 priorities."
+        ],
+        fallback: "5-minute version: Put your phone on Do Not Disturb 10 minutes before sleep and take 6 slow breaths in the dark."
+      };
+    }
+    if (tag === "steps" || titleLower.includes("step") || titleLower.includes("walk")) {
+      return {
+        why: "Light rhythmic walking improves insulin sensitivity, clears mental fatigue, and builds baseline cardiovascular endurance without taxing recovery.",
+        routine: [
+          "Pair a 10–15 minute walk with an existing daily anchor (morning coffee or lunch).",
+          "Keep comfortable shoes visible by the door so starting requires zero friction.",
+          "Use phone calls or podcasts as your cue to step outside."
+        ],
+        fallback: "5-minute version: Walk briskly around the block or up and down stairs for 5 minutes."
+      };
+    }
+    if (tag === "mobility" || titleLower.includes("mobility") || titleLower.includes("stretch") || titleLower.includes("back") || titleLower.includes("posture")) {
+      return {
+        why: "Prolonged sitting stiffens thoracic rotation and hip flexors. Brief, frequent decompression restores joint range of motion far better than one long weekly session.",
+        routine: [
+          "Start with 5 slow cat-cow spinal waves on the floor or hands-on-desk.",
+          "Hold a gentle hip-flexor lunge for 45 seconds per side.",
+          "Finish with 5 deep nasal breaths expanding your lower ribs."
+        ],
+        fallback: "5-minute version: Stand up, reach overhead, fold forward softly, and roll shoulders for 3 minutes."
+      };
+    }
+    if (tag === "water" || titleLower.includes("water") || titleLower.includes("hydrat")) {
+      return {
+        why: "Even mild 1–2% dehydration measurably reduces focus and increases perceived effort during ordinary tasks.",
+        routine: [
+          "Leave a filled glass or bottle next to your kettle or coffee maker tonight.",
+          "Drink that first glass before checking messages in the morning.",
+          "Refill once at midday so your afternoon target is effortless."
+        ],
+        fallback: "5-minute version: Drink one full glass of water right now."
+      };
+    }
+    if (titleLower.includes("breath") || titleLower.includes("meditat") || titleLower.includes("calm") || titleLower.includes("read")) {
+      return {
+        why: "Deliberate down-regulation shifts your nervous system out of reactive alertness, improving sustained focus and emotional steadiness.",
+        routine: [
+          "Silence notifications and sit comfortably with feet grounded.",
+          "Start with a clearly bounded 5–10 minute timer so there is no clock-watching.",
+          "Close by noting one tangible next action before resuming your day."
+        ],
+        fallback: "5-minute version: Take 5 slow physiological sighs (double inhale through nose, long exhale)."
+      };
+    }
+    if (tag === "workouts" || task?.category === "workout" || titleLower.includes("swim") || titleLower.includes("strength")) {
+      return {
+        why: "Consistent mechanical load preserves lean muscle, joint resilience, and metabolic health—showing up at 70% intensity beats skipping entirely.",
+        routine: [
+          "Warm up joints for 3 minutes (arm circles, bodyweight squats, hip hinges).",
+          "Focus on smooth, controlled repetitions stopping 2 reps before form degrades.",
+          "Log the session immediately to reinforce the habit loop."
+        ],
+        fallback: "5-minute version: Put on training clothes and complete 2 light warm-up sets."
+      };
+    }
+    return {
+      why: `Practicing "${task?.title || "this commitment"}" consistently builds personal agency—turning intention into concrete evidence of follow-through.`,
+      routine: [
+        "Anchor this commitment to a specific cue or time window today.",
+        "Lower the friction so starting takes under 60 seconds.",
+        "Log completion immediately once finished."
+      ],
+      fallback: "5-minute version: Complete a scaled-down 5-minute version and claim Smaller Win credit."
+    };
+  }
+
+  function getTaskGuide(task) {
+    return (task && task.customInfo) ? task.customInfo : synthesizeLocalGuide(task);
+  }
+
+  async function getOnDeviceLanguageModel() {
+    const api = (typeof self !== "undefined" && self.LanguageModel) || (typeof window !== "undefined" && window.ai && window.ai.languageModel);
+    if (!api) return { api: null, status: "Smart local coach" };
+    try {
+      if (typeof api.availability === "function") {
+        const avail = await api.availability();
+        if (avail === "available" || avail === "readily") return { api, status: "On-device AI active" };
+        if (avail === "downloading" || avail === "downloadable" || avail === "after-download") return { api: null, status: "AI model downloading · local engine active" };
+      } else if (typeof api.capabilities === "function") {
+        const caps = await api.capabilities();
+        if (caps?.available === "readily") return { api, status: "On-device AI active" };
+      }
+    } catch (e) {}
+    return { api: null, status: "Smart local coach" };
+  }
+
+  async function generateTaskGuideWithAI(title, category, profile) {
+    const { api } = await getOnDeviceLanguageModel();
+    if (api) {
+      let session = null;
+      try {
+        session = await api.create({
+          temperature: 0.7,
+          topK: 30,
+          systemPrompt: "You are Steady, a calm habit instrument. Return strictly valid JSON with keys: why (2 calm sentences), routine (array of 3 short starter steps), fallback (1 short 5-minute alternative)."
+        });
+        const raw = await session.prompt(`Create a practical guide for habit: "${title}" (category: ${category}, goal: ${profile?.goal || "energy"}). JSON only.`);
+        const match = raw.match(/\{[\s\S]*\}/);
+        if (match) {
+          const parsed = JSON.parse(match[0]);
+          if (parsed.why && Array.isArray(parsed.routine) && parsed.routine.length) {
+            return {
+              why: String(parsed.why),
+              routine: parsed.routine.slice(0, 3).map(String),
+              fallback: String(parsed.fallback || "5-minute version: Start with a 5-minute scaled version.")
+            };
+          }
+        }
+      } catch (e) {} finally {
+        if (session && typeof session.destroy === "function") {
+          try { session.destroy(); } catch (e) {}
+        }
+      }
+    }
+    return synthesizeLocalGuide({ title, category });
+  }
+
+  const EXPANDED_COACH_BANK = [
+    {
+      tags: ["back", "stiff", "spine", "neck", "shoulder", "desk", "sit", "tight"],
+      title: "10-minute floor spinal decompression & cat-cow flow", freq: "daily", category: "recovery", points: 10,
+      customInfo: {
+        why: "Gentle spinal flexion and extension lubricates intervertebral discs and releases paraspinal guarding caused by prolonged sitting.",
+        routine: ["Kneel on a mat or carpet and move slowly through 8 cat-cow breaths.", "Hold child's pose with arms extended forward for 45 seconds.", "Lie on your back with knees bent and gently drop knees side to side."],
+        fallback: "5-minute version: Stand up, place hands on lower back, gently extend backward, and roll shoulders 10 times."
+      }
+    },
+    {
+      tags: ["back", "stiff", "hip", "hamstring", "tight", "walk"],
+      title: "15-minute gentle flat walk with relaxed arm swing", freq: "daily", category: "movement", points: 10,
+      customInfo: {
+        why: "Easy, unhurried walking increases blood flow to stiff lower-back muscles without compressive loading.",
+        routine: ["Choose a flat, predictable path with no steep inclines.", "Keep your stride slightly shorter than usual and let arms swing naturally.", "Stop immediately if anything pinches—keep effort conversational."],
+        fallback: "5-minute version: Walk slowly around your home or garden for 5 minutes."
+      }
+    },
+    {
+      tags: ["back", "stiff", "desk", "posture", "work"],
+      title: "Complete 3 micro-posture resets during work hours", freq: "weekly", category: "recovery", points: 20, format: "repeated", target: 3,
+      customInfo: {
+        why: "Interrupting static posture every few hours prevents stiffness from accumulating into end-of-day soreness.",
+        routine: ["Set a midday reminder to stand up from your chair.", "Clasp hands behind your back and open your chest for 30 seconds.", "Take 10 slow steps before sitting back down."],
+        fallback: "5-minute version: Do one 2-minute standing stretch right now."
+      }
+    },
+    {
+      tags: ["back", "neck", "shoulder", "desk", "stiff"],
+      title: "8-minute thoracic wall angels & doorway chest opener", freq: "daily", category: "recovery", points: 10,
+      customInfo: {
+        why: "Counteracts rounded-shoulder desk posture by gently lengthening pectoral muscles and activating mid-back stabilizers.",
+        routine: ["Stand with forearms on a doorframe and lean forward gently for 30 seconds.", "Stand with back against a wall and slide arms overhead slowly 8 times.", "Finish with 5 slow chin tucks."],
+        fallback: "5-minute version: Do two 20-second doorway chest stretches."
+      }
+    },
+    {
+      tags: ["tired", "exhausted", "low", "energy", "slump", "overwhelmed"],
+      title: "Step outside for 10 minutes of natural daylight", freq: "daily", category: "recovery", points: 5,
+      customInfo: {
+        why: "Natural outdoor light anchors circadian alertness signals and lowers mental fatigue without requiring physical exertion.",
+        routine: ["Leave sunglasses off for the first 5 minutes outside (never look directly at the sun).", "Breathe at a slow, unhurried pace.", "Return indoors with one clear next task."],
+        fallback: "5-minute version: Open a window and stand by natural daylight for 3 minutes."
+      }
+    },
+    {
+      tags: ["tired", "low", "energy", "slump", "afternoon"],
+      title: "Drink a tall glass of water before afternoon caffeine", freq: "daily", category: "food", points: 5,
+      customInfo: {
+        why: "Afternoon sluggishness is frequently mild dehydration disguised as fatigue; rehydrating restores cognitive clarity cleanly.",
+        routine: ["Fill a 400ml glass of cool water.", "Drink it steadily over 5 minutes away from your screen.", "Wait 10 minutes before deciding if you still want coffee or tea."],
+        fallback: "5-minute version: Drink half a glass of water right now."
+      }
+    },
+    {
+      tags: ["tired", "low", "energy", "rest", "pace"],
+      title: "12-minute legs-up-the-wall or flat floor rest", freq: "daily", category: "recovery", points: 10,
+      customInfo: {
+        why: "Non-sleep deep rest reduces sympathetic nervous system arousal and restores subjective energy without grogginess.",
+        routine: ["Lie flat on a rug or bed with calves supported on a chair or wall.", "Set a 12-minute gentle timer and place one hand on your abdomen.", "Let exhales lengthen naturally without forcing."],
+        fallback: "5-minute version: Close your eyes seated for 5 minutes with slow nasal breathing."
+      }
+    },
+    {
+      tags: ["sleep", "insomnia", "screen", "night", "rest"],
+      title: "20-minute dim-light reading & phone-free buffer before bed", freq: "daily", category: "recovery", points: 10,
+      customInfo: {
+        why: "Removing blue light and incoming notifications lowers cognitive arousal so sleep onset happens naturally.",
+        routine: ["Put your phone on charge across the room 25 minutes before sleep.", "Switch to a warm bedside lamp.", "Read 5–10 pages of a physical book or magazine."],
+        fallback: "5-minute version: Put your phone away 10 minutes early and take 6 slow breaths."
+      }
+    },
+    {
+      tags: ["rain", "indoor", "home", "weather", "strength"],
+      title: "20-minute indoor bodyweight mobility & tempo squat circuit", freq: "daily", category: "workout", points: 15,
+      customInfo: {
+        why: "Controlled tempo bodyweight movements build lower-body endurance and joint warmth in a small indoor space.",
+        routine: ["Perform 8 slow bodyweight squats (3 seconds down, 1 second up).", "Follow with 8 incline push-ups against a counter or wall.", "Repeat smoothly for 3 rounds with unhurried rest."],
+        fallback: "5-minute version: Complete 1 slow round of 8 squats and 8 wall push-ups."
+      }
+    },
+    {
+      tags: ["stress", "anxious", "busy", "focus", "calm"],
+      title: "5-minute physiological sigh & unhurried water break", freq: "daily", category: "recovery", points: 5,
+      customInfo: {
+        why: "Double nasal inhales followed by a long exhale rapidly offload carbon dioxide and engage parasympathetic calm.",
+        routine: ["Pour a glass of water and sit upright with feet flat.", "Inhale deeply through the nose, take a second top-up sip of air, then exhale slowly through the mouth.", "Repeat for 5 cycles."],
+        fallback: "5-minute version: Do 3 slow physiological sighs right where you are."
+      }
+    },
+    {
+      tags: ["general", "habit", "consistency", "walk", "meal"],
+      title: "15-minute brisk walk after your largest meal today", freq: "daily", category: "movement", points: 10,
+      customInfo: {
+        why: "Post-meal walking blunts blood-glucose spikes and pairs movement automatically with an existing daily routine.",
+        routine: ["Keep walking shoes visible near your dining area.", "Head out within 15 minutes of finishing your meal.", "Walk at a comfortable, conversational pace."],
+        fallback: "5-minute version: Walk for 5 minutes around the block or indoors."
+      }
+    },
+    {
+      tags: ["general", "food", "hydration", "nutrition"],
+      title: "Add one serving of protein or greens to lunch", freq: "daily", category: "food", points: 10,
+      customInfo: {
+        why: "Front-loading nutrient density at midday stabilizes afternoon energy and reduces late-evening cravings.",
+        routine: ["Pick one easy addition (handful of spinach, eggs, legumes, or berries).", "Plate it before serving the rest of your meal.", "Eat without scrolling on your phone."],
+        fallback: "5-minute version: Eat one piece of whole fruit alongside a glass of water."
+      }
+    }
+  ];
+
+  // ---------- Application State ----------
+  const todayStr = localDateStr();
+  let state = {
+    darkMode: readStorage("darkMode", false),
+    seasonStarted: readStorage("seasonStarted", false),
+    seasonStartDate: readStorage("seasonStartDate", todayStr),
+    dayOffset: readStorage("dayOffset", 0),
+    lastGeneratedDay: readStorage("lastGeneratedDay", 0),
+    lastGeneratedWeek: readStorage("lastGeneratedWeek", 1),
+    profile: readStorage("profile", { goal: "energy", activity: "light", age: "unspecified" }),
+    anchorThemes: readStorage("anchorThemes", ["steps", "water"]),
+    quickWinReward: readStorage("quickWinReward", QUICK_WIN_PRESETS[0]),
+    claimedQuickWins: readStorage("claimedQuickWins", []),
+    tiers: readStorage("tiers", buildTailoredMilestones({ goal: "energy" }, ["steps", "water"])),
+    points: readStorage("points", 0),
+    dailySet: readStorage("dailySet", []),
+    allWeekly: readStorage("allWeekly", []),
+    customChallenges: readStorage("customChallenges", []),
+    activityLog: readStorage("activityLog", []),
+    steadyWeekAwarded: readStorage("steadyWeekAwarded", {}),
+    outcomeCheckIns: readStorage("outcomeCheckIns", {}),
+    backupDismissedAtPts: readStorage("backupDismissedAtPts", 0),
+    tab: "today",
+    onboardingStep: 1,
+    anchorHint: "",
+    weekTab: 1,
+    goalFilter: "All",
+    showTodayWeekly: false,
+    toast: null,
+    activeModal: null,
+    coachInput: "",
+    coachReply: "",
+    coachSuggestions: [],
+    coachEngine: "Smart local coach",
+    coachLoading: false,
+    shownSuggestionTitles: [],
+    pendingWeeklySwap: null,
+    regeneratingGuide: false,
+    savingCustom: false
+  };
+
+  let toastTimer = null;
+
+  function persistAll() {
+    [
+      "darkMode", "seasonStarted", "seasonStartDate", "dayOffset",
+      "lastGeneratedDay", "lastGeneratedWeek", "profile", "anchorThemes",
+      "quickWinReward", "claimedQuickWins", "tiers", "points",
+      "dailySet", "allWeekly", "customChallenges", "activityLog",
+      "steadyWeekAwarded", "outcomeCheckIns", "backupDismissedAtPts"
+    ].forEach(k => writeStorage(k, state[k]));
+
+    if (state.seasonStarted) {
+      writeSnapshotToIDB({
+        seasonStarted: state.seasonStarted,
+        seasonStartDate: state.seasonStartDate,
+        dayOffset: state.dayOffset,
+        lastGeneratedDay: state.lastGeneratedDay,
+        lastGeneratedWeek: state.lastGeneratedWeek,
+        profile: state.profile,
+        anchorThemes: state.anchorThemes,
+        quickWinReward: state.quickWinReward,
+        claimedQuickWins: state.claimedQuickWins,
+        tiers: state.tiers,
+        points: state.points,
+        dailySet: state.dailySet,
+        allWeekly: state.allWeekly,
+        customChallenges: state.customChallenges,
+        activityLog: state.activityLog,
+        steadyWeekAwarded: state.steadyWeekAwarded,
+        outcomeCheckIns: state.outcomeCheckIns
+      });
+    }
+  }
+
+  function getCurrentDayIndex() {
+    return daysBetween(state.seasonStartDate, localDateStr()) + (state.dayOffset || 0);
+  }
+
+  function getCurrentWeek() {
+    return Math.min(SEASON_WEEKS, Math.floor(getCurrentDayIndex() / 7) + 1);
+  }
+
+  function getActiveDateStr() {
+    return addDaysToDateStr(state.seasonStartDate, getCurrentDayIndex());
+  }
+
+  function getCurrentWeekPoints() {
+    const wk = getCurrentWeek();
+    const startDay = (wk - 1) * 7;
+    const endDay = wk * 7 - 1;
+    return state.activityLog
+      .filter(e => e.dayIndex >= startDay && e.dayIndex <= endDay)
+      .reduce((sum, e) => sum + (Number(e.points) || 0), 0);
+  }
+
+  function generateDailyForDay(dayIdx) {
+    const themes = getAnchorThemes(state.profile.activity);
+    const { dailyPool } = getCalibratedPools(state.profile.activity);
+    const usedTitles = new Set();
+    const result = [];
+
+    (state.anchorThemes || []).slice(0, 2).forEach((themeId, idx) => {
+      const theme = themes.find(t => t.id === themeId);
+      if (theme) {
+        const variation = theme.variations[(dayIdx + idx) % theme.variations.length];
+        usedTitles.add(variation.title);
+        result.push({
+          id: `d-${dayIdx}-a${idx}-${Math.random().toString(36).slice(2, 6)}`,
+          title: variation.title,
+          category: theme.category,
+          points: Number(variation.points) || 10,
+          linkTag: theme.linkTag,
+          isAnchor: true,
+          status: "open",
+          earnedPoints: 0,
+          linkCredits: [],
+          activityEntryId: null
+        });
+      }
+    });
+
+    const customDailies = (state.customChallenges || []).filter(c => c.freq === "daily");
+    const extras = pickRandom([...dailyPool, ...customDailies], Math.max(1, 3 - result.length), usedTitles);
+    extras.forEach((item, idx) => {
+      result.push({
+        id: `d-${dayIdx}-w${idx}-${Math.random().toString(36).slice(2, 6)}`,
+        title: item.title,
+        category: item.category,
+        points: Number(item.points) || 10,
+        linkTag: item.linkTag || null,
+        customInfo: item.customInfo || null,
+        isAnchor: false,
+        status: "open",
+        earnedPoints: 0,
+        linkCredits: [],
+        activityEntryId: null
+      });
+    });
+    return result;
+  }
+
+  function generateWeeklyForWeek(weekNum) {
+    const themes = getAnchorThemes(state.profile.activity);
+    const { weeklyPool } = getCalibratedPools(state.profile.activity);
+    const usedTitles = new Set();
+    const picks = [];
+
+    (state.anchorThemes || []).slice(0, 2).forEach(themeId => {
+      const theme = themes.find(t => t.id === themeId);
+      if (theme) {
+        const match = weeklyPool.find(w => w.linkTag === theme.linkTag && !usedTitles.has(w.title));
+        if (match) { usedTitles.add(match.title); picks.push(match); }
+      }
+    });
+
+    const customWeeklies = (state.customChallenges || []).filter(c => c.freq === "weekly");
+    picks.push(...pickRandom([...weeklyPool, ...customWeeklies], Math.max(0, 4 - picks.length), usedTitles));
+
+    return picks.slice(0, 4).map((w, idx) => ({
+      id: `w-${weekNum}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+      title: w.title,
+      category: w.category,
+      points: Number(w.points) || 25,
+      format: w.format || "single",
+      target: Number(w.target) || 1,
+      step: Number(w.step) || 1,
+      linkTag: w.linkTag || null,
+      customInfo: w.customInfo || null,
+      progress: 0,
+      completed: false,
+      dismissed: false,
+      originWeek: weekNum,
+      needsRolloverReview: false,
+      isBonus: false,
+      creditedDays: []
+    }));
+  }
+
+  function syncCalendarRollover() {
+    if (!state.seasonStarted) return;
+    const realDay = getCurrentDayIndex();
+    const realWeek = getCurrentWeek();
+    let changed = false;
+
+    if (realDay > state.lastGeneratedDay || !state.dailySet.length) {
+      state.dailySet = generateDailyForDay(realDay);
+      state.lastGeneratedDay = realDay;
+      changed = true;
+    }
+
+    if (realWeek > state.lastGeneratedWeek) {
+      for (let wk = state.lastGeneratedWeek + 1; wk <= realWeek; wk++) {
+        state.allWeekly = state.allWeekly.map(g =>
+          !g.completed && !g.dismissed && g.originWeek < wk ? { ...g, needsRolloverReview: true } : g
+        );
+        state.allWeekly = [...state.allWeekly, ...generateWeeklyForWeek(wk)];
+      }
+      state.lastGeneratedWeek = realWeek;
+      state.weekTab = realWeek;
+      changed = true;
+    }
+    if (changed) persistAll();
+  }
+
+  function showToast(msg, undoFn = null) {
+    if (toastTimer) clearTimeout(toastTimer);
+    state.toast = { msg, undoFn };
+    render();
+    toastTimer = setTimeout(() => { state.toast = null; render(); }, 5500);
+  }
+
+  function logActivity(dayIdx, dateStr, pts, label, category) {
+    const entryId = `log-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    state.activityLog.push({ id: entryId, date: dateStr, dayIndex: dayIdx, points: pts, label, category });
+    const wk = Math.min(SEASON_WEEKS, Math.floor(dayIdx / 7) + 1);
+    const startDay = (wk - 1) * 7;
+    const endDay = wk * 7 - 1;
+    const weekTotal = state.activityLog
+      .filter(e => e.dayIndex >= startDay && e.dayIndex <= endDay)
+      .reduce((s, e) => s + (Number(e.points) || 0), 0);
+
+    if (!state.steadyWeekAwarded[wk] && weekTotal >= STEADY_WEEK_THRESHOLD) {
+      state.steadyWeekAwarded[wk] = true;
+      state.points += STEADY_WEEK_BONUS;
+      showToast(`Steady Week reached (${STEADY_WEEK_THRESHOLD}+ pts) — +${STEADY_WEEK_BONUS} bonus points.`);
+    }
+    return entryId;
+  }
+
+  function removeActivityById(entryId, dayIdx) {
+    if (!entryId) return;
+    state.activityLog = state.activityLog.filter(e => e.id !== entryId);
+    const wk = Math.min(SEASON_WEEKS, Math.floor(dayIdx / 7) + 1);
+    const startDay = (wk - 1) * 7;
+    const endDay = wk * 7 - 1;
+    const weekTotal = state.activityLog
+      .filter(e => e.dayIndex >= startDay && e.dayIndex <= endDay)
+      .reduce((s, e) => s + (Number(e.points) || 0), 0);
+
+    if (state.steadyWeekAwarded[wk] && weekTotal < STEADY_WEEK_THRESHOLD) {
+      state.points = Math.max(0, state.points - STEADY_WEEK_BONUS);
+      delete state.steadyWeekAwarded[wk];
+    }
+  }
+
+  function completeDaily(id, mode = "done") {
+    const dayIdx = getCurrentDayIndex();
+    const wk = getCurrentWeek();
+    const dateStr = getActiveDateStr();
+    const item = state.dailySet.find(d => d.id === id);
+    if (!item || item.status !== "open") return;
+
+    const awarded = mode === "smaller" ? getSmallerWinPoints(item.points) : item.points;
+    const credits = [];
+    let bonusWeeklyPts = 0;
+
+    if (mode === "done" && item.linkTag) {
+      state.allWeekly = state.allWeekly.map(w => {
+        if (w.completed || w.dismissed || w.originWeek !== wk || w.linkTag !== item.linkTag) return w;
+        const isDayCount = w.format === "xofy" || w.format === "xofynights";
+        const creditedDays = Array.isArray(w.creditedDays) ? w.creditedDays : [];
+        if (isDayCount && creditedDays.includes(dayIdx)) return w;
+
+        const step = w.format === "total" ? (w.step || 15) : 1;
+        const nextProg = Math.min(w.target, w.progress + step);
+        const actualDelta = nextProg - w.progress;
+        if (actualDelta <= 0) return w;
+
+        const completedByThis = nextProg >= w.target;
+        if (completedByThis) bonusWeeklyPts += w.points;
+        credits.push({ weeklyId: w.id, delta: actualDelta, completedByThis, points: completedByThis ? w.points : 0, dayIndex: dayIdx });
+        return {
+          ...w,
+          progress: nextProg,
+          completed: completedByThis,
+          creditedDays: isDayCount ? [...creditedDays, dayIdx] : creditedDays
+        };
+      });
+    }
+
+    const totalAdded = awarded + bonusWeeklyPts;
+    const entryId = logActivity(dayIdx, dateStr, totalAdded, `${mode === "smaller" ? "Smaller win: " : ""}${item.title}`, item.category);
+    item.status = mode;
+    item.earnedPoints = awarded;
+    item.linkCredits = credits;
+    item.activityEntryId = entryId;
+    state.points += totalAdded;
+    persistAll();
+
+    showToast(
+      bonusWeeklyPts > 0
+        ? `Commitment logged (+${awarded} pts) + weekly goal complete (+${bonusWeeklyPts} pts).`
+        : `${mode === "smaller" ? "Smaller win logged" : "Commitment complete"} · +${awarded} pts.`,
+      () => uncompleteDaily(id)
+    );
+    render();
+  }
+
+  function uncompleteDaily(id) {
+    const item = state.dailySet.find(d => d.id === id);
+    if (!item || item.status === "open") return;
+    const dayIdx = getCurrentDayIndex();
+    let weeklyPtsToRevert = 0;
+
+    (item.linkCredits || []).forEach(cr => {
+      state.allWeekly = state.allWeekly.map(w => {
+        if (w.id !== cr.weeklyId) return w;
+        if (cr.completedByThis && w.completed) weeklyPtsToRevert += cr.points || 0;
+        return {
+          ...w,
+          progress: Math.max(0, w.progress - cr.delta),
+          completed: cr.completedByThis ? false : w.completed,
+          creditedDays: (w.creditedDays || []).filter(d => d !== cr.dayIndex)
+        };
+      });
+    });
+
+    state.points = Math.max(0, state.points - (item.earnedPoints || 0) - weeklyPtsToRevert);
+    removeActivityById(item.activityEntryId, dayIdx);
+    item.status = "open";
+    item.earnedPoints = 0;
+    item.linkCredits = [];
+    item.activityEntryId = null;
+    state.toast = null;
+    persistAll();
+    render();
+  }
+
+  function swapDaily(id) {
+    const { dailyPool } = getCalibratedPools(state.profile.activity);
+    const currentTitles = new Set(state.dailySet.map(d => d.title));
+    const candidates = [...dailyPool, ...state.customChallenges.filter(c => c.freq === "daily")].filter(c => !currentTitles.has(c.title));
+    if (!candidates.length) { showToast("No alternate daily ideas available right now."); return; }
+    const rep = candidates[Math.floor(Math.random() * candidates.length)];
+    state.dailySet = state.dailySet.map(d =>
+      d.id === id
+        ? { ...d, title: rep.title, category: rep.category, points: Number(rep.points) || 10, linkTag: rep.linkTag || null, customInfo: rep.customInfo || null, isAnchor: false }
+        : d
+    );
+    persistAll();
+    showToast("Swapped for an alternate commitment.");
+    render();
+  }
+
+  function incrementWeekly(id) {
+    const dayIdx = getCurrentDayIndex();
+    const dateStr = getActiveDateStr();
+    const w = state.allWeekly.find(x => x.id === id);
+    if (!w || w.completed || w.dismissed) return;
+
+    const step = w.format === "total" ? (w.step || 15) : 1;
+    const nextProg = Math.min(w.target, w.progress + step);
+    const delta = nextProg - w.progress;
+    if (delta <= 0) return;
+
+    w.progress = nextProg;
+    const isDayCount = w.format === "xofy" || w.format === "xofynights";
+    if (isDayCount && !(w.creditedDays || []).includes(dayIdx)) {
+      w.creditedDays = [...(w.creditedDays || []), dayIdx];
+    }
+
+    if (w.progress >= w.target) {
+      w.completed = true;
+      w.lastEntryId = logActivity(dayIdx, dateStr, w.points, w.title, w.category);
+      state.points += w.points;
+      showToast(`Weekly goal complete · +${w.points} pts.`, () => decrementWeekly(id, delta, true, dayIdx));
+    } else {
+      showToast(`Progress logged (${w.progress} of ${w.target}).`, () => decrementWeekly(id, delta, false, dayIdx));
+    }
+    persistAll();
+    render();
+  }
+
+  function decrementWeekly(id, delta = 1, revertPts = false, loggedDayIdx = getCurrentDayIndex()) {
+    const w = state.allWeekly.find(x => x.id === id);
+    if (!w) return;
+    if (revertPts && w.completed) {
+      state.points = Math.max(0, state.points - w.points);
+      removeActivityById(w.lastEntryId, loggedDayIdx);
+    }
+    w.progress = Math.max(0, w.progress - delta);
+    w.completed = false;
+    w.creditedDays = (w.creditedDays || []).filter(d => d !== loggedDayIdx);
+    state.toast = null;
+    persistAll();
+    render();
+  }
+
+  function claimQuickWin(choiceMode = "treat") {
+    const unlockedCount = Math.floor(state.points / QUICK_WIN_STEP);
+    if (state.claimedQuickWins.length >= unlockedCount) return;
+
+    const nextTier = state.tiers.find(t => state.points < t.points) || state.tiers[state.tiers.length - 1];
+    let label = state.quickWinReward;
+    if (choiceMode === "rest") {
+      label = "Rest Day Pass (guilt-free recovery day)";
+    } else if (choiceMode === "bank") {
+      label = `Banked toward ${nextTier.name} (+10 milestone pts)`;
+      state.points += 10;
+    }
+
+    state.claimedQuickWins.push({
+      number: state.claimedQuickWins.length + 1,
+      reward: label,
+      date: getActiveDateStr(),
+      pointsAtClaim: state.points
+    });
+    persistAll();
+    showToast(choiceMode === "bank" ? "Banked toward your next milestone (+10 pts)." : "Reward logged — enjoy it intentionally.");
+    render();
+  }
+
+  function computeSeasonInsights() {
+    const dayIdx = getCurrentDayIndex();
+    const wk = getCurrentWeek();
+    const recentLogs = state.activityLog.filter(l => dayIdx - l.dayIndex <= 2);
+    const weekPts = getCurrentWeekPoints();
+    const totalSessions = state.activityLog.length;
+    const movementCount = state.activityLog.filter(l => l.category === "movement" || l.category === "workout").length;
+    const hydrationCount = state.activityLog.filter(l => l.category === "food").length;
+    const recoveryCount = state.activityLog.filter(l => l.category === "recovery").length;
+
+    const unlockedTreats = Math.floor(state.points / QUICK_WIN_STEP);
+    const hasUnclaimedTreat = unlockedTreats > state.claimedQuickWins.length;
+    const ptsToTreat = QUICK_WIN_STEP - (state.points % QUICK_WIN_STEP);
+    const latestOutcomeId = state.outcomeCheckIns[wk] || state.outcomeCheckIns[wk - 1];
+    const latestOutcome = OUTCOME_OPTIONS.find(o => o.id === latestOutcomeId);
+
+    let mode = "steady";
+    let badge = "Steady baseline";
+    let headline = "Intentional progress, one commitment at a time.";
+    let body = totalSessions > 0
+      ? `You have logged ${totalSessions} intentional actions (${state.points} points) so far in Season 1. Focus on today's anchor habits—nothing needs to be rushed.`
+      : "Your season is set. Complete even one small commitment today to establish your first concrete point of evidence.";
+
+    if (latestOutcomeId === "heavy") {
+      mode = "quiet";
+      badge = "Heavy week · Gentle pacing";
+      headline = "Protect your baseline, skip the pressure.";
+      body = `You noted a heavy week. Use Smaller Wins (+3/+5 pts) or swap high-effort tasks today so your ${totalSessions} logged sessions stay intact without burnout.`;
+    } else if (dayIdx >= 2 && recentLogs.length === 0) {
+      mode = "quiet";
+      badge = "Quiet stretch · Zero penalty";
+      headline = "Pick up right where you are.";
+      body = totalSessions > 0
+        ? `A quiet couple of days does not erase the ${totalSessions} commitments and ${state.points} points you have already built. Take a 5-minute reset today to rebuild traction.`
+        : "Starting is the hardest part. Choose the smallest item below or take a 5-minute Smaller Win to get moving.";
+    } else if (hasUnclaimedTreat || ptsToTreat <= 15) {
+      mode = "proximity";
+      badge = hasUnclaimedTreat ? "Reward unlocked" : "Within reach";
+      headline = hasUnclaimedTreat ? `You've earned "${state.quickWinReward}".` : `${ptsToTreat} points away from your next Quick-Win treat.`;
+      body = `You've accumulated ${state.points} points across ${totalSessions} logged actions.${latestOutcome ? ` Your latest check-in notes: ${latestOutcome.summary.toLowerCase()}.` : ""}`;
+    } else if (weekPts >= STEADY_WEEK_THRESHOLD || recentLogs.length >= 3) {
+      mode = "momentum";
+      badge = "Steady momentum";
+      headline = (latestOutcomeId === "better" || latestOutcomeId === "steadier")
+        ? "Your habits are showing up in how you feel."
+        : "Your consistency is compounding.";
+      body = `You've earned ${weekPts} points this week and logged ${movementCount} movement/training sessions and ${hydrationCount + recoveryCount} nutrition/recovery actions this season.`;
+    }
+
+    return { mode, badge, headline, body, totalSessions, movementCount, hydrationCount, recoveryCount };
+  }
+
+  async function generateCoachSuggestions(overrideQuery) {
+    const cleanContext = (overrideQuery !== undefined ? overrideQuery : state.coachInput).trim();
+    state.coachLoading = true;
+    state.pendingWeeklySwap = null;
+    render();
+
+    const activeTitles = new Set([
+      ...state.dailySet.map(d => d.title),
+      ...state.allWeekly.filter(w => !w.completed && !w.dismissed).map(w => w.title)
+    ]);
+    const excludeSet = new Set([...activeTitles, ...state.shownSuggestionTitles]);
+
+    const { api, status } = await getOnDeviceLanguageModel();
+    if (api) {
+      let session = null;
+      try {
+        session = await api.create({
+          temperature: 0.85,
+          topK: 40,
+          systemPrompt: "You are Steady, a calm, grounded personal habit coach. Return strictly valid JSON with keys: reply (1-2 calm sentences), suggestions (array of 3 distinct objects with keys: title, freq ('daily'|'weekly'), category ('movement'|'workout'|'food'|'recovery'|'fun'), points (5, 10, or 15 for daily; 25 for weekly), target (1-5), why (2 calm sentences), routine (array of 3 short starter steps), fallback (1 short 5-minute alternative))."
+        });
+        const raw = await session.prompt(
+          `Goal: ${state.profile.goal}. Activity level: ${state.profile.activity}. User context: "${cleanContext || "Steady sustainable habit momentum"}". Never repeat: ${Array.from(excludeSet).slice(0, 18).join("; ")}. JSON only.`
+        );
+        const match = raw.match(/\{[\s\S]*\}/);
+        if (match) {
+          const parsed = JSON.parse(match[0]);
+          if (Array.isArray(parsed.suggestions) && parsed.suggestions.length) {
+            state.coachEngine = status;
+            state.coachReply = String(parsed.reply || "Here are three grounded options calibrated to your context.");
+            state.coachSuggestions = parsed.suggestions.slice(0, 3).map((item, idx) => ({
+              id: `sug-${Date.now()}-${idx}`,
+              title: String(item.title || "Take a 10-minute reset walk"),
+              freq: item.freq === "weekly" ? "weekly" : "daily",
+              category: CATEGORY_META[item.category] ? item.category : "recovery",
+              points: item.freq === "weekly" ? 25 : ([5, 10, 15].includes(Number(item.points)) ? Number(item.points) : 10),
+              format: Number(item.target) > 1 ? "repeated" : "single",
+              target: item.freq === "weekly" ? Math.max(1, Math.min(7, Number(item.target) || 1)) : 1,
+              customInfo: {
+                why: String(item.why || "Small intentional steps restore ease and reinforce agency."),
+                routine: Array.isArray(item.routine) && item.routine.length ? item.routine.slice(0, 3).map(String) : ["Choose a clear 10-minute window.", "Move slowly with zero pressure.", "Log completion."],
+                fallback: String(item.fallback || "5-minute version: Take 6 slow breaths and stretch gently.")
+              }
+            }));
+            state.shownSuggestionTitles.push(...state.coachSuggestions.map(s => s.title));
+            state.coachLoading = false;
+            render();
+            return;
+          }
+        }
+      } catch (e) {} finally {
+        if (session && typeof session.destroy === "function") {
+          try { session.destroy(); } catch (e) {}
+        }
+      }
+    }
+
+    const tokens = cleanContext.toLowerCase().split(/\W+/).filter(Boolean);
+    const availablePool = EXPANDED_COACH_BANK.filter(item => !activeTitles.has(item.title));
+    const unseenPool = availablePool.filter(item => !excludeSet.has(item.title));
+    const workingPool = unseenPool.length >= 3 ? unseenPool : availablePool;
+
+    const scored = workingPool.map(item => {
+      let score = 0;
+      tokens.forEach(tok => {
+        if (item.tags.some(tg => tg.includes(tok) || tok.includes(tg))) score += 6;
+        if (item.title.toLowerCase().includes(tok)) score += 3;
+      });
+      score += Math.random() * 2.2;
+      return { item, score };
+    }).sort((a, b) => b.score - a.score).slice(0, 3);
+
+    state.coachEngine = status;
+    state.coachReply = tokens.some(t => ["back", "stiff", "neck", "shoulder", "desk"].includes(t))
+      ? "When your back or posture feels stiff, gentle decompression and short movement breaks work far better than pushing through intensity."
+      : tokens.some(t => ["tired", "exhausted", "low", "energy", "slump"].includes(t))
+      ? "On low-energy days, protect your momentum with restorative resets that give energy back rather than draining it."
+      : "Here are three practical adjustments matched to your current baseline.";
+
+    state.coachSuggestions = scored.map(({ item }, idx) => ({
+      id: `sug-${Date.now()}-${idx}`,
+      title: item.title,
+      freq: item.freq,
+      category: item.category,
+      points: item.points,
+      format: item.format || "single",
+      target: item.target || 1,
+      customInfo: item.customInfo
+    }));
+    state.shownSuggestionTitles.push(...state.coachSuggestions.map(s => s.title));
+    if (state.shownSuggestionTitles.length >= EXPANDED_COACH_BANK.length) {
+      state.shownSuggestionTitles = state.coachSuggestions.map(s => s.title);
+    }
+    state.coachLoading = false;
+    render();
+  }
+
+  function addSuggestionToApp(sug, forceBonus = false) {
+    if (!sug) return;
+    const dayIdx = getCurrentDayIndex();
+    const wk = getCurrentWeek();
+
+    if (!state.customChallenges.some(c => c.title === sug.title)) {
+      state.customChallenges.push({
+        id: `cust-${Date.now()}`,
+        title: sug.title,
+        freq: sug.freq,
+        category: sug.category,
+        points: sug.points,
+        target: sug.target || 1,
+        customInfo: sug.customInfo
+      });
+    }
+
+    if (sug.freq === "daily") {
+      state.dailySet.push({
+        id: `d-${dayIdx}-coach-${Math.random().toString(36).slice(2, 6)}`,
+        title: sug.title,
+        category: sug.category,
+        points: sug.points,
+        linkTag: null,
+        customInfo: sug.customInfo,
+        isAnchor: false,
+        status: "open",
+        earnedPoints: 0,
+        linkCredits: [],
+        activityEntryId: null
+      });
+      state.coachSuggestions = state.coachSuggestions.filter(s => s.id !== sug.id);
+      persistAll();
+      showToast("Added to Today's commitments.");
+      render();
+      return;
+    }
+
+    const activeWeekGoals = state.allWeekly.filter(w => w.originWeek === wk && !w.completed && !w.dismissed);
+    if (activeWeekGoals.length >= 4 && !forceBonus) {
+      state.pendingWeeklySwap = sug;
+      render();
+      return;
+    }
+
+    const tgt = Math.max(1, Number(sug.target) || 1);
+    state.allWeekly.push({
+      id: `w-${wk}-coach-${Math.random().toString(36).slice(2, 6)}`,
+      title: sug.title,
+      category: sug.category,
+      points: sug.points,
+      format: tgt > 1 ? "repeated" : "single",
+      target: tgt,
+      step: 1,
+      linkTag: null,
+      customInfo: sug.customInfo,
+      progress: 0,
+      completed: false,
+      dismissed: false,
+      originWeek: wk,
+      needsRolloverReview: false,
+      isBonus: forceBonus,
+      creditedDays: []
+    });
+    state.coachSuggestions = state.coachSuggestions.filter(s => s.id !== sug.id);
+    state.pendingWeeklySwap = null;
+    persistAll();
+    showToast(forceBonus ? `Added as bonus goal (${activeWeekGoals.length + 1} active).` : "Added to this week's Goals.");
+    render();
+  }
+
+  async function exportJsonBackup() {
+    const payload = {
+      app: "steady", version: 5, exportedAt: new Date().toISOString(),
+      data: {
+        seasonStarted: state.seasonStarted, seasonStartDate: state.seasonStartDate, dayOffset: state.dayOffset,
+        lastGeneratedDay: state.lastGeneratedDay, lastGeneratedWeek: state.lastGeneratedWeek, profile: state.profile,
+        anchorThemes: state.anchorThemes, quickWinReward: state.quickWinReward, claimedQuickWins: state.claimedQuickWins,
+        tiers: state.tiers, points: state.points, dailySet: state.dailySet, allWeekly: state.allWeekly,
+        customChallenges: state.customChallenges, activityLog: state.activityLog,
+        steadyWeekAwarded: state.steadyWeekAwarded, outcomeCheckIns: state.outcomeCheckIns
+      }
+    };
+    const jsonText = JSON.stringify(payload, null, 2);
+    const filename = `steady-backup-${localDateStr()}.json`;
+
+    if (typeof window.showSaveFilePicker === "function") {
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: filename,
+          types: [{ description: "Steady JSON Backup", accept: { "application/json": [".json"] } }]
+        });
+        const writable = await handle.createWritable();
+        await writable.write(jsonText);
+        await writable.close();
+        state.backupDismissedAtPts = state.points;
+        persistAll();
+        showToast("Backup saved directly to your chosen folder.");
+        render();
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+
+    const blob = new Blob([jsonText], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+    state.backupDismissedAtPts = state.points;
+    persistAll();
+    showToast("Season backup downloaded.");
+    render();
+  }
+
+  function downloadIcsReminder(timeStr) {
+    const [hh, mm] = (timeStr || "08:00").split(":");
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    const dtStart = `${y}${m}${d}T${hh || "08"}${mm || "00"}00`;
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Steady//Personal Agency//EN",
+      "BEGIN:VEVENT", `UID:steady-checkin-${Date.now()}@steady.local`, `DTSTAMP:${dtStart}Z`,
+      `DTSTART:${dtStart}`, "DURATION:PT10M", "RRULE:FREQ=DAILY", "SUMMARY:Steady — Daily Check-In",
+      "DESCRIPTION:Review your 3 daily commitments and take one intentional step.",
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "steady-daily-checkin.ics";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Daily calendar reminder (.ics) downloaded.");
+  }
+
+  function trajectorySvg(opacity = 0.25) {
+    return `<svg viewBox="0 0 640 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;opacity:${opacity};pointer-events:none;">
+      <rect width="640" height="240" fill="#203B32"/>
+      <circle cx="460" cy="70" r="145" fill="none" stroke="#94A69A" stroke-width="18" stroke-dasharray="190 90"/>
+      <circle cx="460" cy="70" r="102" fill="none" stroke="#C9E67E" stroke-width="14" stroke-dasharray="140 160"/>
+      <circle cx="460" cy="70" r="46" fill="#D98257"/>
+      <path d="M-20 220 C 120 210, 180 120, 320 120 C 440 120, 490 55, 660 40" fill="none" stroke="#F5F3EB" stroke-width="22" stroke-linecap="round"/>
+      <path d="M-20 236 C 130 224, 190 136, 330 136 C 450 136, 500 72, 660 58" fill="none" stroke="#C9E67E" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="145" cy="186" rx="44" ry="20" fill="#94A69A"/>
+    </svg>`;
+  }
+
+  const ICONS = {
+    today: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>`,
+    progress: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+    goals: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>`,
+    you: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.8-4 14.2-4 16 0"/></svg>`,
+    info: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`,
+    spark: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>`,
+    swap: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
+    check: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+    shield: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`
+  };
+
+  function renderOnboarding() {
+    const step = state.onboardingStep;
+    const calibratedThemes = getAnchorThemes(state.profile.activity);
+    let bodyHtml = "";
+
+    if (step === 1) {
+      bodyHtml = `
+        <div class="eyebrow" style="color:var(--terracotta);margin-bottom:6px;">Step 1 of 3 · Your Baseline</div>
+        <h2 class="serif" style="font-size:30px;margin:0 0 8px;">Calibrate your starting pace.</h2>
+        <p style="color:var(--text-sub);font-size:14px;margin:0 0 14px;">
+          Your activity baseline scales step targets, workout durations, and effort-weighted points (5 / 10 / 15 pts) automatically.
+        </p>
+        <label class="field-label" for="ob-goal">Primary focus for this 8-week season</label>
+        <select id="ob-goal" class="field-input">
+          ${GOAL_OPTIONS.map(g => `<option value="${g.id}" ${state.profile.goal === g.id ? "selected" : ""}>${escapeHtml(g.label)}</option>`).join("")}
+        </select>
+        <label class="field-label" for="ob-activity">Current activity baseline</label>
+        <select id="ob-activity" class="field-input">
+          ${ACTIVITY_OPTIONS.map(a => `<option value="${a.id}" ${state.profile.activity === a.id ? "selected" : ""}>${escapeHtml(a.label)}</option>`).join("")}
+        </select>
+        <label class="field-label" for="ob-age">Age range (optional)</label>
+        <select id="ob-age" class="field-input">
+          ${AGE_OPTIONS.map(a => `<option value="${a.id}" ${state.profile.age === a.id ? "selected" : ""}>${escapeHtml(a.label)}</option>`).join("")}
+        </select>
+        <button type="button" class="btn-primary" style="width:100%;margin-top:18px;" data-action="ob-next-1">Continue to anchors</button>
+      `;
+    } else if (step === 2) {
+      bodyHtml = `
+        <div class="eyebrow" style="color:var(--terracotta);margin-bottom:6px;">Step 2 of 3 · Anchor Habit Themes</div>
+        <h2 class="serif" style="font-size:30px;margin:0 0 8px;">Pick 1 or 2 anchor themes.</h2>
+        <p style="color:var(--text-sub);font-size:14px;margin:0 0 12px;">
+          Anchors appear across the week with varied daily expressions calibrated to your baseline.
+        </p>
+        ${state.anchorHint ? `<div style="font-size:12px;color:var(--terracotta);font-weight:600;margin-bottom:10px;">${escapeHtml(state.anchorHint)}</div>` : ""}
+        ${calibratedThemes.map(theme => {
+          const selected = state.anchorThemes.includes(theme.id);
+          return `
+            <button type="button" class="settings-btn" data-action="toggle-anchor" data-id="${theme.id}"
+              style="border-color:${selected ? "var(--forest)" : "var(--border)"};background:${selected ? "rgba(201,230,126,0.22)" : "var(--surface)"};">
+              <div>
+                <div style="font-weight:700;font-size:14px;">${escapeHtml(theme.label)}</div>
+                <div style="font-size:12px;color:var(--text-sub);margin-top:2px;">${escapeHtml(theme.desc)}</div>
+              </div>
+              <span style="font-size:12px;font-weight:700;padding:4px 8px;border-radius:6px;background:${selected ? "var(--citron)" : "var(--surface-subtle)"};color:var(--forest);">
+                ${selected ? "Selected" : "Select"}
+              </span>
+            </button>
+          `;
+        }).join("")}
+        <div style="display:flex;gap:10px;margin-top:18px;">
+          <button type="button" class="btn-secondary" data-action="ob-back-1">Back</button>
+          <button type="button" class="btn-primary" style="flex:1;" data-action="ob-next-2">Continue to rewards</button>
+        </div>
+      `;
+    } else {
+      bodyHtml = `
+        <div class="eyebrow" style="color:var(--terracotta);margin-bottom:6px;">Step 3 of 3 · Guardrailed Rewards</div>
+        <h2 class="serif" style="font-size:30px;margin:0 0 8px;">Choose treats worth earning.</h2>
+        <p style="color:var(--text-sub);font-size:14px;margin:0 0 14px;">
+          Pick something you wouldn't automatically give yourself today. Every <strong>75 points</strong> lets you claim it, take a <strong>Rest Day Pass</strong>, or bank +10 pts toward your next milestone.
+        </p>
+        <label class="field-label" for="ob-quickwin">Intentional Quick-Win Treat (unlocked every 75 pts)</label>
+        <input id="ob-quickwin" class="field-input" value="${escapeHtml(state.quickWinReward)}" />
+        <div class="chip-row" style="margin-top:8px;">
+          ${QUICK_WIN_PRESETS.map((p, idx) => `<button type="button" class="chip" data-action="set-quickwin-preset" data-idx="${idx}">${escapeHtml(p.slice(0, 24))}…</button>`).join("")}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 6px;">
+          <span style="font-size:12px;font-weight:700;color:var(--text-sub);">Season Milestones (250 / 550 / 900 pts)</span>
+          <button type="button" class="btn-ghost" data-action="refresh-milestones">${ICONS.spark} Refresh ideas</button>
+        </div>
+        ${state.tiers.map((t, idx) => `
+          <div class="card" style="padding:12px;margin-bottom:8px;">
+            <div style="font-size:12px;font-weight:700;color:var(--terracotta);margin-bottom:4px;">${escapeHtml(t.name)} · ${t.points} pts</div>
+            <input class="field-input" value="${escapeHtml(t.reward)}" data-tier-idx="${idx}" aria-label="${escapeHtml(t.name)} reward" />
+          </div>
+        `).join("")}
+        <div style="display:flex;gap:10px;margin-top:18px;">
+          <button type="button" class="btn-secondary" data-action="ob-back-2">Back</button>
+          <button type="button" class="btn-primary" style="flex:1;" data-action="start-season">Begin Season 1</button>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="panel-forest" style="margin-top:6px;">
+        ${trajectorySvg(0.28)}
+        <div class="panel-content">
+          <div class="eyebrow" style="color:var(--citron);margin-bottom:8px;">Steady · Season 01</div>
+          <h1 class="serif" style="font-size:38px;line-height:1.08;margin:0 0 8px;color:#F5F3EB;">
+            I am not simply tracking my life. I am building it.
+          </h1>
+          <p style="font-size:14px;color:#B4C4B8;margin:0;">
+            8 weeks of steady, realistic commitments. No broken-streak guilt.
+          </p>
+        </div>
+      </div>
+      <div class="card">${bodyHtml}</div>
+      <div style="text-align:center;margin-top:14px;">
+        <label class="btn-ghost" style="cursor:pointer;">
+          Restore from JSON backup
+          <input type="file" accept=".json,application/json" id="import-json-input" style="display:none;" />
+        </label>
+      </div>
+    `;
+  }
+
+  function renderHeader() {
+    const wk = getCurrentWeek();
+    const wkPts = getCurrentWeekPoints();
+    const nextTier = state.tiers.find(t => state.points < t.points) || state.tiers[state.tiers.length - 1];
+    const prevThreshold = state.tiers.filter(t => state.points >= t.points).pop()?.points || 0;
+    const pct = state.points >= nextTier.points ? 100 : Math.min(100, ((state.points - prevThreshold) / Math.max(1, nextTier.points - prevThreshold)) * 100);
+
+    return `
+      <header class="top-header">
+        <div class="header-row">
+          <div class="brand-mark">
+            <span class="brand-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 15c3 0 3-6 6-6s3 6 6 6 3-6 6-6"/></svg>
+            </span>
+            <span>Steady</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="pill-meta tabular">Week ${wk}/${SEASON_WEEKS}</span>
+            <span class="pill-meta tabular" style="background:var(--forest);color:var(--citron);">${state.points} pts</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${pct}%;"></div>
+        </div>
+        <div class="tabular" style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-sub);margin-top:6px;">
+          <span>Steady Week: ${Math.min(STEADY_WEEK_THRESHOLD, wkPts)}/${STEADY_WEEK_THRESHOLD} pts${state.steadyWeekAwarded[wk] ? " (Bonus earned)" : ""}</span>
+          <span>Next treat: ${QUICK_WIN_STEP - (state.points % QUICK_WIN_STEP)} pts</span>
+        </div>
+      </header>
+    `;
+  }
+
+  function renderToday() {
+    const dayIdx = getCurrentDayIndex();
+    const wk = getCurrentWeek();
+    const dateStr = getActiveDateStr();
+    const insight = computeSeasonInsights();
+    const unlockedTreats = Math.floor(state.points / QUICK_WIN_STEP);
+    const unclaimedCount = Math.max(0, unlockedTreats - state.claimedQuickWins.length);
+    const nextTier = state.tiers.find(t => state.points < t.points) || state.tiers[state.tiers.length - 1];
+
+    const showBackupNudge =
+      (state.points >= 75 && state.backupDismissedAtPts < 75) ||
+      (state.points >= 250 && state.backupDismissedAtPts < 250);
+
+    const completedCount = state.dailySet.filter(d => d.status !== "open").length;
+    const totalCount = state.dailySet.length || 3;
+    const currentWeekActiveGoals = state.allWeekly
+      .filter(w => !w.completed && !w.dismissed && w.originWeek === wk)
+      .sort((a, b) => (b.progress / b.target) - (a.progress / a.target));
+
+    const currentOutcome = state.outcomeCheckIns[wk] || "";
+
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px;">
+        <div>
+          <div class="eyebrow" style="color:var(--text-sub);">${escapeHtml(formatDisplayDate(dateStr))} · Day ${dayIdx + 1}</div>
+          <h1 class="screen-title">Today</h1>
+        </div>
+        <div class="tabular" style="text-align:right;">
+          <div style="font-size:24px;font-weight:700;line-height:1;">${completedCount}/${totalCount}</div>
+          <div style="font-size:11px;color:var(--text-sub);">logged today</div>
+        </div>
+      </div>
+
+      <section class="panel-forest">
+        ${trajectorySvg(0.18)}
+        <div class="panel-content">
+          <div class="eyebrow" style="color:${insight.mode === "quiet" ? "var(--terracotta)" : "var(--citron)"};margin-bottom:6px;">
+            ${escapeHtml(insight.badge)}
+          </div>
+          <h2 class="serif" style="font-size:26px;line-height:1.18;margin:0 0 8px;color:#F5F3EB;">
+            ${escapeHtml(insight.headline)}
+          </h2>
+          <p style="font-size:13px;line-height:1.5;color:#B4C4B8;margin:0 0 14px;">
+            ${escapeHtml(insight.body)}
+          </p>
+          <button type="button" class="btn-primary" style="min-height:42px;padding:9px 14px;font-size:13px;" data-action="open-coach">
+            ${ICONS.spark} Open Steady Coach
+          </button>
+        </div>
+      </section>
+
+      ${unclaimedCount > 0 ? `
+        <div class="card" style="border-color:var(--terracotta);background:rgba(217,130,87,0.12);">
+          <div class="eyebrow" style="color:var(--terracotta);margin-bottom:4px;">Quick-Win Reward Ready (${unclaimedCount} available)</div>
+          <div style="font-weight:700;font-size:15px;margin-bottom:4px;">${escapeHtml(state.quickWinReward)}</div>
+          <p style="font-size:12px;color:var(--text-sub);margin:0 0 12px;">
+            Claim your chosen treat, take a guilt-free Rest Day Pass, or bank +10 pts toward ${escapeHtml(nextTier.name)}.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn-primary" data-action="claim-quickwin" data-mode="treat">I took my treat</button>
+            <button type="button" class="btn-secondary" data-action="claim-quickwin" data-mode="rest">Rest Day Pass</button>
+            <button type="button" class="btn-secondary" data-action="claim-quickwin" data-mode="bank">Bank +10 pts</button>
+          </div>
+        </div>
+      ` : ""}
+
+      ${showBackupNudge ? `
+        <div class="card-subtle" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+            ${ICONS.shield}
+            <span>You've built ${state.points} pts of evidence. Save a portable backup?</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button type="button" data-action="export-json" style="background:var(--citron);color:var(--forest);border:none;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;">Save</button>
+            <button type="button" data-action="dismiss-backup-nudge" style="background:transparent;border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:12px;cursor:pointer;">Later</button>
+          </div>
+        </div>
+      ` : ""}
+
+      <div class="section-title">
+        <span>Today's commitments</span>
+        <span style="font-size:12px;font-weight:500;color:var(--text-sub);">Effort-weighted (5 / 10 / 15 pts)</span>
+      </div>
+
+      ${state.dailySet.map(d => {
+        const isDone = d.status !== "open";
+        const cat = CATEGORY_META[d.category] || CATEGORY_META.movement;
+        const smallerPts = getSmallerWinPoints(d.points);
+        const linkedGoal = d.linkTag ? currentWeekActiveGoals.find(w => w.linkTag === d.linkTag) : null;
+        return `
+          <article class="habit-row ${isDone ? "completed" : ""}">
+            <div class="habit-top">
+              <div style="flex:1;min-width:0;">
+                <div class="cat-tag">
+                  <span style="width:7px;height:7px;border-radius:50%;background:${cat.color};"></span>
+                  ${escapeHtml(cat.label)}${d.isAnchor ? " · Anchor" : ""}
+                </div>
+                <div style="font-weight:700;font-size:15px;line-height:1.35;">${escapeHtml(d.title)}</div>
+                <div style="font-size:12px;color:var(--text-sub);margin-top:3px;" class="tabular">
+                  ${isDone
+                    ? `${d.status === "smaller" ? "Smaller win logged" : "Completed"} · +${d.earnedPoints} pts`
+                    : `${escapeHtml(getEffortTierLabel(d.points))} · or +${smallerPts} pts Smaller Win`}
+                </div>
+                ${linkedGoal && !isDone ? `<div class="link-badge">Counts toward: ${escapeHtml(linkedGoal.title)} (${linkedGoal.progress}/${linkedGoal.target})</div>` : ""}
+              </div>
+              <div style="display:flex;gap:6px;">
+                ${!isDone ? `<button type="button" class="icon-btn" data-action="swap-daily" data-id="${d.id}" aria-label="Swap ${escapeHtml(d.title)}" title="Swap commitment">${ICONS.swap}</button>` : ""}
+                <button type="button" class="icon-btn" data-action="open-info" data-kind="daily" data-id="${d.id}" aria-label="Explanation and routine for ${escapeHtml(d.title)}" title="Why & routine">${ICONS.info}</button>
+              </div>
+            </div>
+
+            <div class="habit-actions">
+              ${isDone ? `
+                <button type="button" class="btn-secondary" data-action="undo-daily" data-id="${d.id}">${ICONS.check} Undo</button>
+              ` : `
+                <button type="button" class="btn-primary" style="flex:1;" data-action="complete-daily" data-id="${d.id}">Complete (+${d.points})</button>
+                <button type="button" class="btn-secondary" data-action="smaller-daily" data-id="${d.id}">Smaller win (+${smallerPts})</button>
+              `}
+            </div>
+          </article>
+        `;
+      }).join("")}
+
+      <div class="card" style="margin-top:16px;">
+        <div class="eyebrow" style="color:var(--terracotta);margin-bottom:4px;">Week ${wk} Outcome Check-In (Optional)</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:8px;">How are your energy &amp; physical ease compared to Week 1?</div>
+        <div class="outcome-grid">
+          ${OUTCOME_OPTIONS.map(opt => `
+            <button type="button" class="outcome-btn ${currentOutcome === opt.id ? "selected" : ""}" data-action="set-outcome" data-val="${opt.id}">
+              ${escapeHtml(opt.label)}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+
+      ${currentWeekActiveGoals.length ? `
+        <div style="margin-top:12px;">
+          <button type="button" data-action="toggle-today-weekly" style="width:100%;background:var(--surface-subtle);border:1px solid var(--border);border-radius:12px;padding:11px 14px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;cursor:pointer;">
+            <span>${state.showTodayWeekly ? "Hide" : "Show"} Week ${wk} goals (${currentWeekActiveGoals.length} active)</span>
+            <span>${state.showTodayWeekly ? "▴" : "▾"}</span>
+          </button>
+          ${state.showTodayWeekly ? `
+            <div style="margin-top:10px;">
+              ${currentWeekActiveGoals.slice(0, 2).map(w => `
+                <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;">
+                  <div>
+                    <div style="font-weight:700;font-size:14px;">${escapeHtml(w.title)}</div>
+                    <div style="font-size:12px;color:var(--text-sub);margin-top:2px;" class="tabular">
+                      ${w.progress} of ${w.target}${w.format === "total" ? " min" : ""} · +${w.points} pts
+                    </div>
+                  </div>
+                  <button type="button" class="btn-secondary" data-action="inc-weekly" data-id="${w.id}">+ Log</button>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
+      ` : ""}
+    `;
+  }
+
+  function renderProgress() {
+    const dayIdx = getCurrentDayIndex();
+    const wk = getCurrentWeek();
+    const daysLeft = Math.max(0, SEASON_WEEKS * 7 - dayIdx);
+    const insight = computeSeasonInsights();
+
+    const bars = [];
+    for (let offset = 6; offset >= 0; offset--) {
+      const targetDay = dayIdx - offset;
+      const targetDate = addDaysToDateStr(state.seasonStartDate, targetDay);
+      const pts = targetDay < 0 ? 0 : state.activityLog
+        .filter(l => l.dayIndex === targetDay)
+        .reduce((s, l) => s + (Number(l.points) || 0), 0);
+      const heightPct = Math.min(100, Math.max(12, Math.round((pts / 40) * 100)));
+      bars.push({ pts, heightPct, dayChar: getWeekdayNarrow(targetDate), label: formatDisplayDate(targetDate), isToday: offset === 0 });
+    }
+
+    const outcomeEntries = Object.entries(state.outcomeCheckIns).sort((a, b) => Number(b[0]) - Number(a[0]));
+
+    return `
+      <h1 class="screen-title">Progress</h1>
+      <p style="font-size:13px;color:var(--text-sub);margin:0 0 16px;">
+        Accumulated evidence across Season 1 · ${daysLeft} days remaining
+      </p>
+
+      <div class="panel-forest">
+        ${trajectorySvg(0.85)}
+        <div class="panel-content">
+          <div class="eyebrow" style="color:var(--citron);">Season 01 Total</div>
+          <div class="tabular" style="font-size:52px;font-weight:700;line-height:1.05;margin:4px 0;color:#F5F3EB;">
+            ${state.points} <span style="font-size:18px;font-weight:500;color:#B4C4B8;">pts</span>
+          </div>
+          <div style="font-size:13px;color:#F5F3EB;">
+            Week ${wk} of ${SEASON_WEEKS} · ${insight.totalSessions} intentional actions logged
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <span style="font-weight:700;font-size:15px;">Last 7 days consistency</span>
+          <span style="font-size:12px;color:var(--text-sub);" class="tabular">Steady Week: ${STEADY_WEEK_THRESHOLD} pts</span>
+        </div>
+        <div class="chart-bars">
+          ${bars.map(b => `
+            <div class="chart-col" title="${escapeHtml(b.label)}: ${b.pts} pts">
+              <div class="chart-bar ${b.pts > 0 ? "has-pts" : ""} ${b.isToday ? "today" : ""}" style="height:${b.pts > 0 ? b.heightPct : 12}%;"></div>
+              <span style="font-size:11px;font-weight:600;color:var(--text-sub);">${escapeHtml(b.dayChar)}</span>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="section-title">What your effort amounts to</div>
+      <div class="card">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;">
+          <div style="background:var(--surface-subtle);padding:12px 8px;border-radius:12px;">
+            <div class="tabular" style="font-size:22px;font-weight:700;">${insight.movementCount}</div>
+            <div style="font-size:11px;color:var(--text-sub);">Movement &amp; training</div>
+          </div>
+          <div style="background:var(--surface-subtle);padding:12px 8px;border-radius:12px;">
+            <div class="tabular" style="font-size:22px;font-weight:700;">${insight.hydrationCount}</div>
+            <div style="font-size:11px;color:var(--text-sub);">Hydration &amp; fuel</div>
+          </div>
+          <div style="background:var(--surface-subtle);padding:12px 8px;border-radius:12px;">
+            <div class="tabular" style="font-size:22px;font-weight:700;">${insight.recoveryCount}</div>
+            <div style="font-size:11px;color:var(--text-sub);">Sleep &amp; mobility</div>
+          </div>
+        </div>
+      </div>
+
+      ${outcomeEntries.length ? `
+        <div class="section-title">Felt outcome check-ins</div>
+        <div class="card">
+          ${outcomeEntries.map(([wkKey, val]) => {
+            const opt = OUTCOME_OPTIONS.find(o => o.id === val);
+            return `<div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--border);">
+              <span style="font-weight:700;">Week ${escapeHtml(wkKey)}</span>
+              <span style="color:var(--text-sub);">${escapeHtml(opt ? opt.label : val)}</span>
+            </div>`;
+          }).join("")}
+        </div>
+      ` : ""}
+
+      <div class="section-title">Season milestones</div>
+      ${state.tiers.map(t => {
+        const reached = state.points >= t.points;
+        const pct = Math.min(100, Math.round((state.points / t.points) * 100));
+        return `
+          <div class="card" style="border-color:${reached ? "var(--terracotta)" : "var(--border)"};">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <span style="font-weight:700;font-size:15px;">${escapeHtml(t.name)}</span>
+              <span class="tabular" style="font-size:12px;font-weight:700;color:${reached ? "var(--terracotta)" : "var(--text-sub)"};">
+                ${reached ? "Reached" : `${t.points} pts`}
+              </span>
+            </div>
+            <div style="font-size:13px;color:var(--text-sub);margin-bottom:8px;">${escapeHtml(t.reward)}</div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%;background:${reached ? "var(--terracotta)" : "var(--citron)"};"></div>
+            </div>
+          </div>
+        `;
+      }).join("")}
+
+      ${state.claimedQuickWins.length ? `
+        <div class="section-title">Claimed quick-win treats (${state.claimedQuickWins.length})</div>
+        <div class="card-subtle">
+          ${state.claimedQuickWins.slice().reverse().map(c => `
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--border);">
+              <span>#${c.number} · ${escapeHtml(c.reward)}</span>
+              <span class="tabular" style="color:var(--text-sub);">${escapeHtml(c.date)}</span>
+            </div>
+          `).join("")}
+        </div>
+      ` : ""}
+
+      <button type="button" class="btn-secondary" style="width:100%;margin-top:8px;" data-action="share-progress">
+        Share season summary
+      </button>
+    `;
+  }
+
+  function renderGoals() {
+    const currentWeek = getCurrentWeek();
+    const selectedWeek = Math.min(currentWeek, state.weekTab || currentWeek);
+    const availableWeeks = Array.from({ length: currentWeek }, (_, i) => i + 1);
+    const rolloverPending = state.allWeekly.filter(w => w.needsRolloverReview && !w.completed && !w.dismissed);
+
+    const weekItems = state.allWeekly.filter(w => w.originWeek === selectedWeek && !w.dismissed);
+    const filtered = state.goalFilter === "All"
+      ? weekItems
+      : weekItems.filter(w => (CATEGORY_META[w.category]?.label || "") === state.goalFilter);
+
+    const active = filtered.filter(w => !w.completed);
+    const completed = filtered.filter(w => w.completed);
+    const cats = ["All", ...Object.values(CATEGORY_META).map(c => c.label)];
+
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px;">
+        <div>
+          <h1 class="screen-title">Goals</h1>
+          <div style="font-size:13px;color:var(--text-sub);">Bounded 4-goal weekly focus · No backlog guilt</div>
+        </div>
+        <button type="button" class="btn-ghost" data-action="open-coach">${ICONS.spark} Add goal</button>
+      </div>
+
+      ${rolloverPending.length ? `
+        <div class="card" style="border-color:var(--attention);background:rgba(212,163,73,0.12);">
+          <div class="eyebrow" style="color:var(--attention);margin-bottom:6px;">Monday Check-In · Keep or Let Go</div>
+          <p style="font-size:13px;color:var(--text-sub);margin:0 0 10px;">
+            Choose whether to carry unfinished goals forward with existing progress or clear them cleanly.
+          </p>
+          ${rolloverPending.map(r => `
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px;">
+              <div style="font-weight:700;font-size:14px;">${escapeHtml(r.title)}</div>
+              <div style="font-size:12px;color:var(--text-sub);margin:2px 0 10px;" class="tabular">Progress: ${r.progress} of ${r.target}</div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn-primary" style="min-height:40px;padding:8px 12px;font-size:12px;" data-action="rollover-keep" data-id="${r.id}">Keep working on it</button>
+                <button type="button" class="btn-secondary" style="min-height:40px;padding:8px 12px;font-size:12px;" data-action="rollover-drop" data-id="${r.id}">Let it go</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      ` : ""}
+
+      <div class="chip-row">
+        ${availableWeeks.map(wk => `
+          <button type="button" class="chip ${wk === selectedWeek ? "active" : ""}" data-action="select-week" data-wk="${wk}">
+            Week ${wk}${wk === currentWeek ? " · Now" : ""}
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="chip-row">
+        ${cats.map(c => `
+          <button type="button" class="chip ${state.goalFilter === c ? "active" : ""}" data-action="filter-goals" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>
+        `).join("")}
+      </div>
+
+      ${active.length === 0 && completed.length === 0 ? `
+        <div class="card-subtle" style="font-size:13px;color:var(--text-sub);">No goals in this filter for Week ${selectedWeek}.</div>
+      ` : ""}
+
+      ${active.map(w => {
+        const cat = CATEGORY_META[w.category] || CATEGORY_META.movement;
+        const segments = Math.min(8, Math.max(1, w.target));
+        const filledCount = Math.round((w.progress / Math.max(1, w.target)) * segments);
+        return `
+          <article class="habit-row">
+            <div class="habit-top">
+              <div style="flex:1;">
+                <div class="cat-tag">
+                  <span style="width:7px;height:7px;border-radius:50%;background:${cat.color};"></span>
+                  ${escapeHtml(cat.label)}${w.isBonus ? " · Bonus" : ""}
+                </div>
+                <div style="font-weight:700;font-size:15px;">${escapeHtml(w.title)}</div>
+                <div style="font-size:12px;color:var(--text-sub);margin-top:3px;" class="tabular">
+                  ${w.progress} of ${w.target}${w.format === "total" ? " min" : ""} · +${w.points} pts
+                </div>
+              </div>
+              <button type="button" class="icon-btn" data-action="open-info" data-kind="weekly" data-id="${w.id}" aria-label="Explanation and routine for ${escapeHtml(w.title)}">${ICONS.info}</button>
+            </div>
+            <div class="seg-bar">
+              ${Array.from({ length: segments }, (_, i) => `<div class="seg-cell ${i < filledCount ? "filled" : ""}"></div>`).join("")}
+            </div>
+            <button type="button" class="btn-primary" style="width:100%;" data-action="inc-weekly" data-id="${w.id}">
+              ${w.format === "total" ? `Add ${w.step || 15} min` : (w.target === 1 ? "Complete goal" : "Add progress")}
+            </button>
+          </article>
+        `;
+      }).join("")}
+
+      ${completed.length ? `
+        <div class="section-title">Completed (${completed.length})</div>
+        ${completed.map(w => `
+          <div class="habit-row completed" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div>
+              <div style="font-weight:700;font-size:14px;">${escapeHtml(w.title)}</div>
+              <div style="font-size:12px;color:var(--text-sub);" class="tabular">+${w.points} pts earned</div>
+            </div>
+            <button type="button" class="btn-secondary" data-action="dec-weekly" data-id="${w.id}">Undo</button>
+          </div>
+        `).join("")}
+      ` : ""}
+    `;
+  }
+
+  function renderYou() {
+    const dayIdx = getCurrentDayIndex();
+    const wk = getCurrentWeek();
+    const goalLabel = GOAL_OPTIONS.find(g => g.id === state.profile.goal)?.label || "Build steady daily energy";
+    const actLabel = ACTIVITY_OPTIONS.find(a => a.id === state.profile.activity)?.label || "";
+
+    return `
+      <h1 class="screen-title">You</h1>
+      <p style="font-size:13px;color:var(--text-sub);margin:0 0 16px;">Focus: ${escapeHtml(goalLabel)}</p>
+
+      <button type="button" class="settings-btn" data-action="open-coach">
+        <div>
+          <div style="font-weight:700;font-size:14px;">Steady Coach &amp; Custom Commitments</div>
+          <div style="font-size:12px;color:var(--text-sub);">Generate tailored tasks from your context or create your own</div>
+        </div>
+        <span>›</span>
+      </button>
+
+      <button type="button" class="settings-btn" data-action="open-baseline">
+        <div>
+          <div style="font-weight:700;font-size:14px;">Baseline &amp; Pace Calibration</div>
+          <div style="font-size:12px;color:var(--text-sub);">${escapeHtml(actLabel)}</div>
+        </div>
+        <span>›</span>
+      </button>
+
+      <button type="button" class="settings-btn" data-action="open-tiers">
+        <div>
+          <div style="font-weight:700;font-size:14px;">Rewards &amp; Season Milestones</div>
+          <div style="font-size:12px;color:var(--text-sub);">Edit your 75-pt quick-win treat and 3 season milestones</div>
+        </div>
+        <span>›</span>
+      </button>
+
+      <button type="button" class="settings-btn" data-action="open-reminder">
+        <div>
+          <div style="font-weight:700;font-size:14px;">Daily Check-In Calendar Reminder (.ics)</div>
+          <div style="font-size:12px;color:var(--text-sub);">Download a recurring calendar prompt without push notifications</div>
+        </div>
+        <span>›</span>
+      </button>
+
+      <button type="button" class="settings-btn" data-action="toggle-theme">
+        <div>
+          <div style="font-weight:700;font-size:14px;">Canvas Appearance</div>
+          <div style="font-size:12px;color:var(--text-sub);">Currently ${state.darkMode ? "Dark Forest (#14251F)" : "Warm Chalk (#F5F3EB)"}</div>
+        </div>
+        <span class="pill-meta">${state.darkMode ? "Switch to Light" : "Switch to Dark"}</span>
+      </button>
+
+      <button type="button" class="settings-btn" data-action="export-json">
+        <div>
+          <div style="font-weight:700;font-size:14px;">Save / Export Season Backup (JSON)</div>
+          <div style="font-size:12px;color:var(--text-sub);">Mirrored in IndexedDB; save a file to a cloud folder for cross-device backup</div>
+        </div>
+        <span>›</span>
+      </button>
+
+      <label class="settings-btn" style="cursor:pointer;">
+        <div>
+          <div style="font-weight:700;font-size:14px;">Import Season Backup (JSON)</div>
+          <div style="font-size:12px;color:var(--text-sub);">Restore progress from a previously saved file</div>
+        </div>
+        <span>›</span>
+        <input type="file" accept=".json,application/json" id="import-json-input" style="display:none;" />
+      </label>
+
+      <button type="button" class="settings-btn" data-action="open-test">
+        <div>
+          <div style="font-weight:700;font-size:14px;">Test Mode (Time Travel)</div>
+          <div style="font-size:12px;color:var(--text-sub);">Day ${dayIdx + 1} · Week ${wk} — simulate future days or weeks</div>
+        </div>
+        <span>›</span>
+      </button>
+
+      <button type="button" class="settings-btn" data-action="open-reset" style="border-color:rgba(185,86,86,0.45);">
+        <div>
+          <div style="font-weight:700;font-size:14px;color:var(--error);">Reset Season</div>
+          <div style="font-size:12px;color:var(--text-sub);">Clear local progress and return to onboarding</div>
+        </div>
+        <span style="color:var(--error);">›</span>
+      </button>
+    `;
+  }
+
+  function renderModal() {
+    if (!state.activeModal) return "";
+    const { type, payload } = state.activeModal;
+    let inner = "";
+
+    if (type === "info") {
+      const task = payload.kind === "daily"
+        ? state.dailySet.find(d => d.id === payload.id)
+        : state.allWeekly.find(w => w.id === payload.id);
+      if (!task) return "";
+      const guide = getTaskGuide(task);
+
+      inner = `
+        <div class="eyebrow" style="color:var(--terracotta);margin-bottom:6px;">Explanation &amp; Starter Routine</div>
+        <h2 class="serif" style="font-size:28px;line-height:1.15;margin:0 0 12px;">${escapeHtml(task.title)}</h2>
+        <div class="card-subtle">
+          <div style="font-size:12px;font-weight:700;margin-bottom:4px;">Why this matters</div>
+          <p style="font-size:13px;color:var(--text-sub);margin:0;">${escapeHtml(guide.why)}</p>
+        </div>
+        <div style="font-size:13px;font-weight:700;margin:14px 0 8px;">Suggested 3-step routine</div>
+        <ol style="margin:0 0 14px;padding-left:20px;font-size:13px;line-height:1.6;">
+          ${guide.routine.map(step => `<li style="margin-bottom:6px;">${escapeHtml(step)}</li>`).join("")}
+        </ol>
+        <div class="card" style="border-color:var(--sage);">
+          <div style="font-size:12px;font-weight:700;margin-bottom:3px;">Low-energy alternative</div>
+          <div style="font-size:13px;color:var(--text-sub);">${escapeHtml(guide.fallback)}</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-secondary" data-action="regen-guide" ${state.regeneratingGuide ? "disabled" : ""}>
+            ${ICONS.spark} ${state.regeneratingGuide ? "Updating…" : "Regenerate guide"}
+          </button>
+          <button type="button" class="btn-primary" style="flex:1;" data-action="close-modal">Got it</button>
+        </div>
+      `;
+    } else if (type === "coach") {
+      const wk = getCurrentWeek();
+      const activeWeekGoals = state.allWeekly.filter(w => w.originWeek === wk && !w.completed && !w.dismissed);
+
+      inner = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="eyebrow" style="color:var(--terracotta);">Steady Coach</span>
+          <span class="pill-meta">${escapeHtml(state.coachEngine)}</span>
+        </div>
+        <h2 class="serif" style="font-size:28px;line-height:1.15;margin:0 0 6px;">Tailor your next step.</h2>
+        <p style="font-size:13px;color:var(--text-sub);margin:0 0 10px;">
+          Share how you're feeling or what you need (e.g., "stiff back" or "low energy") for fresh, non-repeating ideas.
+        </p>
+
+        <div class="chip-row">
+          <button type="button" class="chip" data-action="coach-preset" data-q="I have a stiff back from sitting">Stiff back</button>
+          <button type="button" class="chip" data-action="coach-preset" data-q="Low energy and tired today">Low energy</button>
+          <button type="button" class="chip" data-action="coach-preset" data-q="Help me wind down for better sleep">Better sleep</button>
+          <button type="button" class="chip" data-action="coach-preset" data-q="Raining outside, need an indoor session">Rainy / indoors</button>
+        </div>
+
+        <label class="field-label" for="coach-query">Your current context</label>
+        <div style="display:flex;gap:8px;">
+          <input id="coach-query" class="field-input" placeholder="e.g. Stiff lower back, 10 minutes free" value="${escapeHtml(state.coachInput)}" />
+          <button type="button" class="btn-primary" data-action="run-coach" ${state.coachLoading ? "disabled" : ""}>
+            ${state.coachLoading ? "Thinking…" : "Suggest 3"}
+          </button>
+        </div>
+
+        ${state.coachReply ? `<div class="card-subtle" style="margin-top:12px;font-size:13px;">${escapeHtml(state.coachReply)}</div>` : ""}
+
+        ${state.pendingWeeklySwap ? `
+          <div class="card" style="margin-top:12px;border-color:var(--attention);">
+            <div style="font-weight:700;font-size:14px;margin-bottom:4px;">4 weekly goals already active</div>
+            <p style="font-size:12px;color:var(--text-sub);margin:0 0 10px;">
+              Keep your focus calm by swapping an existing goal, or add "${escapeHtml(state.pendingWeeklySwap.title)}" as a 5th bonus goal.
+            </p>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <button type="button" class="btn-primary" data-action="confirm-bonus-weekly">Add as bonus goal (5 active)</button>
+              ${activeWeekGoals.map(g => `<button type="button" class="btn-secondary" data-action="swap-weekly" data-id="${g.id}">Swap out: ${escapeHtml(g.title)}</button>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <div style="margin-top:12px;">
+          ${state.coachSuggestions.map(s => `
+            <div class="card">
+              <div class="cat-tag">${escapeHtml(CATEGORY_META[s.category]?.label || "Habit")} · ${s.freq === "weekly" ? "Weekly Goal" : "Daily Commitment"} · +${s.points} pts</div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:4px;">${escapeHtml(s.title)}</div>
+              <div style="font-size:12px;color:var(--text-sub);margin-bottom:10px;">${escapeHtml(s.customInfo?.why || "")}</div>
+              <button type="button" class="btn-primary" style="width:100%;min-height:42px;" data-action="add-suggestion" data-id="${s.id}">
+                + Add to ${s.freq === "weekly" ? "Goals" : "Today"}
+              </button>
+            </div>
+          `).join("")}
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+        <div style="font-weight:700;font-size:14px;margin-bottom:4px;">Or write your own commitment</div>
+        <p style="font-size:12px;color:var(--text-sub);margin:0 0 8px;">Steady automatically generates a tailored 'i' guide and starter routine for any commitment you add.</p>
+        <label class="field-label" for="custom-title">Commitment title</label>
+        <input id="custom-title" class="field-input" placeholder="e.g. Practice 10 min nasal breathing before meetings" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+          <div>
+            <label class="field-label" for="custom-freq">Cadence</label>
+            <select id="custom-freq" class="field-input">
+              <option value="daily">Daily (add to Today)</option>
+              <option value="weekly">Weekly (add to Goals)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="custom-cat">Category</label>
+            <select id="custom-cat" class="field-input">
+              ${Object.entries(CATEGORY_META).map(([k, v]) => `<option value="${k}">${escapeHtml(v.label)}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+        <div id="custom-effort-wrap" style="margin-top:4px;">
+          <label class="field-label" for="custom-effort">Effort tier</label>
+          <select id="custom-effort" class="field-input">
+            <option value="5">5 pts · 2–5 min micro-habit</option>
+            <option value="10" selected>10 pts · Standard daily habit</option>
+            <option value="15">15 pts · High-effort session</option>
+          </select>
+        </div>
+        <div id="custom-target-wrap" style="display:none;margin-top:4px;">
+          <label class="field-label" for="custom-target">Weekly target repetitions (1–7×)</label>
+          <select id="custom-target" class="field-input">
+            ${[1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}" ${n === 3 ? "selected" : ""}>${n === 1 ? "1 time this week" : `${n} times this week`}</option>`).join("")}
+          </select>
+        </div>
+
+        ${state.customChallenges.length ? `
+          <div style="margin-top:14px;">
+            <div style="font-size:12px;font-weight:700;color:var(--text-sub);margin-bottom:6px;">Saved custom commitments (${state.customChallenges.length})</div>
+            ${state.customChallenges.map(c => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;padding:6px 10px;background:var(--surface-subtle);border-radius:8px;margin-bottom:6px;">
+                <span>${escapeHtml(c.title)} (${escapeHtml(c.freq)})</span>
+                ${c.id ? `<button type="button" data-action="delete-custom" data-id="${c.id}" style="background:none;border:none;color:var(--error);font-weight:700;cursor:pointer;font-size:12px;">Remove</button>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
+
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button type="button" class="btn-secondary" data-action="close-modal">Close</button>
+          <button type="button" class="btn-primary" style="flex:1;" data-action="save-custom-direct" ${state.savingCustom ? "disabled" : ""}>
+            ${state.savingCustom ? "Generating guide…" : "Add commitment"}
+          </button>
+        </div>
+      `;
+    } else if (type === "baseline") {
+      inner = `
+        <h2 class="serif" style="font-size:28px;margin:0 0 8px;">Baseline &amp; Pace Calibration</h2>
+        <p style="font-size:13px;color:var(--text-sub);margin:0 0 12px;">Adjusting your activity baseline scales future daily step/time targets and weekly volume.</p>
+        <label class="field-label" for="edit-goal">Primary focus</label>
+        <select id="edit-goal" class="field-input">
+          ${GOAL_OPTIONS.map(g => `<option value="${g.id}" ${state.profile.goal === g.id ? "selected" : ""}>${escapeHtml(g.label)}</option>`).join("")}
+        </select>
+        <label class="field-label" for="edit-act">Current activity baseline</label>
+        <select id="edit-act" class="field-input">
+          ${ACTIVITY_OPTIONS.map(a => `<option value="${a.id}" ${state.profile.activity === a.id ? "selected" : ""}>${escapeHtml(a.label)}</option>`).join("")}
+        </select>
+        <label class="field-label" for="edit-age">Age range</label>
+        <select id="edit-age" class="field-input">
+          ${AGE_OPTIONS.map(a => `<option value="${a.id}" ${state.profile.age === a.id ? "selected" : ""}>${escapeHtml(a.label)}</option>`).join("")}
+        </select>
+        <div style="display:flex;gap:8px;margin-top:16px;">
+          <button type="button" class="btn-secondary" data-action="close-modal">Cancel</button>
+          <button type="button" class="btn-primary" style="flex:1;" data-action="save-baseline">Save baseline</button>
+        </div>
+      `;
+    } else if (type === "tiers") {
+      inner = `
+        <h2 class="serif" style="font-size:28px;margin:0 0 8px;">Rewards &amp; Milestones</h2>
+        <label class="field-label" for="edit-qw">Quick-Win Treat (every 75 pts)</label>
+        <input id="edit-qw" class="field-input" value="${escapeHtml(state.quickWinReward)}" />
+        <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;">
+          <span style="font-size:12px;font-weight:700;color:var(--text-sub);">Season Milestones</span>
+          <button type="button" class="btn-ghost" data-action="refresh-milestones">${ICONS.spark} Tailor to profile</button>
+        </div>
+        ${state.tiers.map((t, idx) => `
+          <div class="card" style="padding:12px;">
+            <div style="font-size:12px;font-weight:700;color:var(--terracotta);margin-bottom:4px;">${escapeHtml(t.name)} · ${t.points} pts</div>
+            <input class="field-input" id="tier-edit-${idx}" value="${escapeHtml(t.reward)}" />
+          </div>
+        `).join("")}
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button type="button" class="btn-secondary" data-action="close-modal">Cancel</button>
+          <button type="button" class="btn-primary" style="flex:1;" data-action="save-tiers">Save rewards</button>
+        </div>
+      `;
+    } else if (type === "reminder") {
+      inner = `
+        <h2 class="serif" style="font-size:28px;margin:0 0 8px;">Daily Calendar Check-In</h2>
+        <p style="font-size:13px;color:var(--text-sub);margin:0 0 12px;">
+          Generates a recurring 10-minute <code>.ics</code> calendar invite so your phone or desktop calendar reminds you gently with zero push-notification clutter.
+        </p>
+        <label class="field-label" for="ics-time">Preferred daily check-in time</label>
+        <input id="ics-time" type="time" class="field-input" value="08:00" />
+        <div style="display:flex;gap:8px;margin-top:16px;">
+          <button type="button" class="btn-secondary" data-action="close-modal">Cancel</button>
+          <button type="button" class="btn-primary" style="flex:1;" data-action="download-ics">Download .ics</button>
+        </div>
+      `;
+    } else if (type === "test") {
+      inner = `
+        <h2 class="serif" style="font-size:28px;margin:0 0 8px;">Test Mode (Time Travel)</h2>
+        <p style="font-size:13px;color:var(--text-sub);margin:0 0 14px;">
+          Simulate advancing the calendar clock to inspect daily rotations, Monday rollover choices, and Quiet Stretch cues.
+        </p>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <button type="button" class="btn-primary" style="flex:1;" data-action="sim-next-day">+1 Day</button>
+          <button type="button" class="btn-primary" style="flex:1;" data-action="sim-next-week">+7 Days (Next Week)</button>
+        </div>
+        <button type="button" class="btn-secondary" style="width:100%;" data-action="close-modal">Close</button>
+      `;
+    } else if (type === "reset") {
+      inner = `
+        <h2 class="serif" style="font-size:28px;margin:0 0 8px;">Reset Season 1?</h2>
+        <p style="font-size:13px;color:var(--text-sub);margin:0 0 16px;">
+          This clears all local progress, points, and logs for the current season. Export a JSON backup first if you want to keep a record.
+        </p>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-secondary" style="flex:1;" data-action="close-modal">Cancel</button>
+          <button type="button" class="btn-primary" style="flex:1;background:var(--error);color:#fff;" data-action="confirm-reset">Reset season</button>
+        </div>
+      `;
+    }
+
+    return `<div class="modal-backdrop" data-action="backdrop-close"><div class="modal-sheet" role="dialog" aria-modal="true">${inner}</div></div>`;
+  }
+
+  function renderNav() {
+    if (!state.seasonStarted) return "";
+    const items = [
+      { key: "today", label: "Today", icon: ICONS.today },
+      { key: "progress", label: "Progress", icon: ICONS.progress },
+      { key: "goals", label: "Goals", icon: ICONS.goals },
+      { key: "you", label: "You", icon: ICONS.you }
+    ];
+    return `
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <div class="bottom-nav-inner">
+          ${items.map(it => `
+            <button type="button" class="nav-btn ${state.tab === it.key ? "active" : ""}" data-action="nav" data-tab="${it.key}">
+              <span class="nav-indicator"></span>
+              ${it.icon}
+              <span>${it.label}</span>
+            </button>
+          `).join("")}
+        </div>
+      </nav>
+    `;
+  }
+
+  function render() {
+    const prevScroll = window.scrollY;
+    document.documentElement.setAttribute("data-theme", state.darkMode ? "dark" : "light");
+    const root = document.getElementById("app");
+
+    const toastHtml = state.toast ? `
+      <div class="toast" role="status">
+        <span>${escapeHtml(state.toast.msg)}</span>
+        ${state.toast.undoFn ? `<button type="button" data-action="toast-undo">Undo</button>` : ""}
+      </div>
+    ` : "";
+
+    if (!state.seasonStarted) {
+      root.innerHTML = `${toastHtml}${renderOnboarding()}${renderModal()}`;
+      bindEvents();
+      window.scrollTo(0, prevScroll);
+      return;
+    }
+
+    let screenHtml = "";
+    if (state.tab === "today") screenHtml = renderToday();
+    else if (state.tab === "progress") screenHtml = renderProgress();
+    else if (state.tab === "goals") screenHtml = renderGoals();
+    else screenHtml = renderYou();
+
+    root.innerHTML = `${toastHtml}${renderHeader()}<main>${screenHtml}</main>${renderNav()}${renderModal()}`;
+    bindEvents();
+    window.scrollTo(0, prevScroll);
+  }
+
+  function bindEvents() {
+    const obGoal = document.getElementById("ob-goal");
+    if (obGoal) obGoal.onchange = e => {
+      state.profile.goal = e.target.value;
+      state.tiers = buildTailoredMilestones(state.profile, state.anchorThemes);
+    };
+    const obAct = document.getElementById("ob-activity");
+    if (obAct) obAct.onchange = e => { state.profile.activity = e.target.value; };
+    const obAge = document.getElementById("ob-age");
+    if (obAge) obAge.onchange = e => { state.profile.age = e.target.value; };
+    const obQw = document.getElementById("ob-quickwin");
+    if (obQw) obQw.oninput = e => { state.quickWinReward = e.target.value; };
+
+    document.querySelectorAll("[data-tier-idx]").forEach(inp => {
+      inp.oninput = e => {
+        const idx = Number(e.target.getAttribute("data-tier-idx"));
+        if (state.tiers[idx]) state.tiers[idx].reward = e.target.value;
+      };
+    });
+
+    const coachInputEl = document.getElementById("coach-query");
+    if (coachInputEl) {
+      coachInputEl.oninput = e => { state.coachInput = e.target.value; };
+      coachInputEl.onkeydown = e => {
+        if (e.key === "Enter") { e.preventDefault(); generateCoachSuggestions(state.coachInput); }
+      };
+    }
+
+    const customFreqEl = document.getElementById("custom-freq");
+    const customTargetWrap = document.getElementById("custom-target-wrap");
+    const customEffortWrap = document.getElementById("custom-effort-wrap");
+    if (customFreqEl && customTargetWrap && customEffortWrap) {
+      customFreqEl.onchange = e => {
+        const isWeekly = e.target.value === "weekly";
+        customTargetWrap.style.display = isWeekly ? "block" : "none";
+        customEffortWrap.style.display = isWeekly ? "none" : "block";
+      };
+    }
+
+    const importInput = document.getElementById("import-json-input");
+    if (importInput) {
+      importInput.onchange = e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (parsed?.app !== "steady" || !parsed.data) throw new Error("Invalid file");
+            const d = parsed.data;
+            state.seasonStarted = Boolean(d.seasonStarted);
+            state.seasonStartDate = d.seasonStartDate || localDateStr();
+            state.dayOffset = Number(d.dayOffset) || 0;
+            state.lastGeneratedDay = Number(d.lastGeneratedDay) || 0;
+            state.lastGeneratedWeek = Number(d.lastGeneratedWeek) || 1;
+            state.profile = d.profile || state.profile;
+            state.anchorThemes = Array.isArray(d.anchorThemes) ? d.anchorThemes : ["steps", "water"];
+            state.quickWinReward = d.quickWinReward || QUICK_WIN_PRESETS[0];
+            state.claimedQuickWins = Array.isArray(d.claimedQuickWins) ? d.claimedQuickWins : [];
+            state.tiers = Array.isArray(d.tiers) ? d.tiers : state.tiers;
+            state.points = Number(d.points) || 0;
+            state.dailySet = Array.isArray(d.dailySet) ? d.dailySet : [];
+            state.allWeekly = Array.isArray(d.allWeekly) ? d.allWeekly : [];
+            state.customChallenges = Array.isArray(d.customChallenges) ? d.customChallenges : [];
+            state.activityLog = Array.isArray(d.activityLog) ? d.activityLog : [];
+            state.steadyWeekAwarded = d.steadyWeekAwarded || {};
+            state.outcomeCheckIns = d.outcomeCheckIns || {};
+            persistAll();
+            showToast("Season backup restored.");
+            render();
+          } catch (err) {
+            showToast("Could not read that backup file.");
+          }
+        };
+        reader.readAsText(file);
+      };
+    }
+
+    document.querySelectorAll("[data-action]").forEach(el => {
+      el.onclick = async e => {
+        const action = el.getAttribute("data-action");
+        if (action === "backdrop-close") {
+          if (e.target === el) { state.activeModal = null; state.pendingWeeklySwap = null; render(); }
+          return;
+        }
+        e.stopPropagation();
+
+        if (action === "ob-next-1") { state.onboardingStep = 2; render(); }
+        else if (action === "ob-back-1") { state.onboardingStep = 1; render(); }
+        else if (action === "ob-next-2") {
+          state.tiers = buildTailoredMilestones(state.profile, state.anchorThemes);
+          state.onboardingStep = 3;
+          render();
+        }
+        else if (action === "ob-back-2") { state.onboardingStep = 2; render(); }
+        else if (action === "toggle-anchor") {
+          const id = el.getAttribute("data-id");
+          if (state.anchorThemes.includes(id)) {
+            if (state.anchorThemes.length <= 1) {
+              state.anchorHint = "Keep at least 1 anchor theme selected.";
+            } else {
+              state.anchorHint = "";
+              state.anchorThemes = state.anchorThemes.filter(x => x !== id);
+            }
+          } else if (state.anchorThemes.length >= 2) {
+            state.anchorHint = "Replaced your oldest selection (maximum 2 anchors).";
+            state.anchorThemes = [state.anchorThemes[1], id];
+          } else {
+            state.anchorHint = "";
+            state.anchorThemes = [...state.anchorThemes, id];
+          }
+          render();
+        }
+        else if (action === "set-quickwin-preset") {
+          const idx = Number(el.getAttribute("data-idx"));
+          state.quickWinReward = QUICK_WIN_PRESETS[idx] || state.quickWinReward;
+          render();
+        }
+        else if (action === "refresh-milestones") {
+          const variants = [
+            buildTailoredMilestones(state.profile, state.anchorThemes),
+            [
+              { name: "Steady Start", points: 250, reward: "Favourite weekend coffee & unhurried walk" },
+              { name: "Mid-Season Momentum", points: 550, reward: "New gear or book aligned with your anchor habit" },
+              { name: "Season Finale", points: 900, reward: "Planned day trip or restorative experience" }
+            ],
+            [
+              { name: "Steady Start", points: 250, reward: "Guilt-free evening off with your favourite meal" },
+              { name: "Mid-Season Momentum", points: 550, reward: "Sauna, massage, or live event ticket" },
+              { name: "Season Finale", points: 900, reward: "Meaningful personal purchase you have planned" }
+            ]
+          ];
+          const next = variants[Math.floor(Math.random() * variants.length)];
+          state.tiers = state.tiers.map((t, i) => ({ ...t, reward: next[i]?.reward || t.reward }));
+          render();
+        }
+        else if (action === "start-season") {
+          state.seasonStarted = true;
+          state.seasonStartDate = localDateStr();
+          state.dayOffset = 0;
+          state.lastGeneratedDay = 0;
+          state.lastGeneratedWeek = 1;
+          state.dailySet = generateDailyForDay(0);
+          state.allWeekly = generateWeeklyForWeek(1);
+          persistAll();
+          if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+          showToast("Season 1 has begun.");
+          render();
+        }
+        else if (action === "nav") { state.tab = el.getAttribute("data-tab"); window.scrollTo(0, 0); render(); }
+        else if (action === "complete-daily") completeDaily(el.getAttribute("data-id"), "done");
+        else if (action === "smaller-daily") completeDaily(el.getAttribute("data-id"), "smaller");
+        else if (action === "undo-daily") uncompleteDaily(el.getAttribute("data-id"));
+        else if (action === "swap-daily") swapDaily(el.getAttribute("data-id"));
+        else if (action === "inc-weekly") incrementWeekly(el.getAttribute("data-id"));
+        else if (action === "dec-weekly") {
+          const wId = el.getAttribute("data-id");
+          const wItem = state.allWeekly.find(x => x.id === wId);
+          const step = wItem && wItem.format === "total" ? (wItem.step || 15) : 1;
+          decrementWeekly(wId, step, true, getCurrentDayIndex());
+        }
+        else if (action === "claim-quickwin") claimQuickWin(el.getAttribute("data-mode") || "treat");
+        else if (action === "dismiss-backup-nudge") {
+          state.backupDismissedAtPts = state.points;
+          persistAll();
+          render();
+        }
+        else if (action === "set-outcome") {
+          const wk = getCurrentWeek();
+          state.outcomeCheckIns[wk] = el.getAttribute("data-val");
+          persistAll();
+          showToast("Weekly check-in logged.");
+          render();
+        }
+        else if (action === "toggle-today-weekly") {
+          state.showTodayWeekly = !state.showTodayWeekly;
+          render();
+        }
+        else if (action === "rollover-keep") {
+          const id = el.getAttribute("data-id");
+          state.allWeekly = state.allWeekly.map(w => w.id === id ? { ...w, needsRolloverReview: false } : w);
+          persistAll(); render();
+        }
+        else if (action === "rollover-drop") {
+          const id = el.getAttribute("data-id");
+          state.allWeekly = state.allWeekly.map(w => w.id === id ? { ...w, needsRolloverReview: false, dismissed: true } : w);
+          persistAll(); render();
+        }
+        else if (action === "select-week") { state.weekTab = Number(el.getAttribute("data-wk")); render(); }
+        else if (action === "filter-goals") { state.goalFilter = el.getAttribute("data-cat"); render(); }
+        else if (action === "open-info") {
+          state.activeModal = { type: "info", payload: { kind: el.getAttribute("data-kind"), id: el.getAttribute("data-id") } };
+          render();
+        }
+        else if (action === "regen-guide" && state.activeModal?.type === "info") {
+          const { kind, id } = state.activeModal.payload;
+          const task = kind === "daily" ? state.dailySet.find(d => d.id === id) : state.allWeekly.find(w => w.id === id);
+          if (task) {
+            state.regeneratingGuide = true;
+            render();
+            const fresh = await generateTaskGuideWithAI(task.title, task.category, state.profile);
+            task.customInfo = fresh;
+            state.regeneratingGuide = false;
+            persistAll();
+            render();
+          }
+        }
+        else if (action === "open-coach") {
+          state.activeModal = { type: "coach" };
+          state.pendingWeeklySwap = null;
+          if (!state.coachSuggestions.length) generateCoachSuggestions(state.coachInput);
+          else render();
+        }
+        else if (action === "coach-preset") {
+          state.coachInput = el.getAttribute("data-q") || "";
+          generateCoachSuggestions(state.coachInput);
+        }
+        else if (action === "run-coach") generateCoachSuggestions(state.coachInput);
+        else if (action === "add-suggestion") {
+          const sug = state.coachSuggestions.find(s => s.id === el.getAttribute("data-id"));
+          addSuggestionToApp(sug, false);
+        }
+        else if (action === "confirm-bonus-weekly") {
+          if (state.pendingWeeklySwap) addSuggestionToApp(state.pendingWeeklySwap, true);
+        }
+        else if (action === "swap-weekly") {
+          const oldId = el.getAttribute("data-id");
+          if (state.pendingWeeklySwap) {
+            state.allWeekly = state.allWeekly.map(w => w.id === oldId ? { ...w, dismissed: true } : w);
+            const sug = state.pendingWeeklySwap;
+            state.pendingWeeklySwap = null;
+            addSuggestionToApp(sug, false);
+          }
+        }
+        else if (action === "save-custom-direct") {
+          const title = (document.getElementById("custom-title")?.value || "").trim();
+          const freq = document.getElementById("custom-freq")?.value || "daily";
+          const category = document.getElementById("custom-cat")?.value || "movement";
+          const effortPts = Number(document.getElementById("custom-effort")?.value) || 10;
+          const target = Number(document.getElementById("custom-target")?.value) || 1;
+          if (!title) { showToast("Enter a commitment title first."); return; }
+          state.savingCustom = true;
+          render();
+          const guide = await generateTaskGuideWithAI(title, category, state.profile);
+          state.savingCustom = false;
+          addSuggestionToApp({
+            id: `custom-${Date.now()}`,
+            title,
+            freq,
+            category,
+            points: freq === "weekly" ? 25 : effortPts,
+            target: freq === "weekly" ? target : 1,
+            customInfo: guide
+          }, false);
+        }
+        else if (action === "delete-custom") {
+          const id = el.getAttribute("data-id");
+          state.customChallenges = state.customChallenges.filter(c => c.id !== id);
+          persistAll();
+          render();
+        }
+        else if (action === "open-baseline") { state.activeModal = { type: "baseline" }; render(); }
+        else if (action === "save-baseline") {
+          state.profile = {
+            goal: document.getElementById("edit-goal")?.value || state.profile.goal,
+            activity: document.getElementById("edit-act")?.value || state.profile.activity,
+            age: document.getElementById("edit-age")?.value || state.profile.age
+          };
+          state.activeModal = null;
+          persistAll();
+          showToast("Baseline updated for upcoming days and weeks.");
+          render();
+        }
+        else if (action === "open-tiers") { state.activeModal = { type: "tiers" }; render(); }
+        else if (action === "save-tiers") {
+          const qw = (document.getElementById("edit-qw")?.value || "").trim();
+          if (qw) state.quickWinReward = qw;
+          state.tiers = state.tiers.map((t, idx) => ({
+            ...t,
+            reward: (document.getElementById(`tier-edit-${idx}`)?.value || "").trim() || t.reward
+          }));
+          state.activeModal = null;
+          persistAll();
+          showToast("Rewards updated.");
+          render();
+        }
+        else if (action === "open-reminder") { state.activeModal = { type: "reminder" }; render(); }
+        else if (action === "download-ics") {
+          downloadIcsReminder(document.getElementById("ics-time")?.value || "08:00");
+          state.activeModal = null;
+          render();
+        }
+        else if (action === "toggle-theme") { state.darkMode = !state.darkMode; persistAll(); render(); }
+        else if (action === "export-json") exportJsonBackup();
+        else if (action === "share-progress") {
+          const text = `Steady — Week ${getCurrentWeek()} of ${SEASON_WEEKS}: ${state.points} pts across ${state.activityLog.length} intentional commitments.`;
+          if (navigator.share) navigator.share({ title: "Steady Progress", text }).catch(() => {});
+          else if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast("Progress summary copied to clipboard."));
+        }
+        else if (action === "open-test") { state.activeModal = { type: "test" }; render(); }
+        else if (action === "sim-next-day") {
+          state.dayOffset += 1;
+          syncCalendarRollover();
+          showToast(`Simulated Day ${getCurrentDayIndex() + 1}.`);
+          render();
+        }
+        else if (action === "sim-next-week") {
+          state.dayOffset += 7;
+          syncCalendarRollover();
+          showToast(`Simulated Week ${getCurrentWeek()}.`);
+          render();
+        }
+        else if (action === "open-reset") { state.activeModal = { type: "reset" }; render(); }
+        else if (action === "confirm-reset") {
+          state.seasonStarted = false; state.onboardingStep = 1; state.points = 0;
+          state.dayOffset = 0; state.lastGeneratedDay = 0; state.lastGeneratedWeek = 1;
+          state.dailySet = []; state.allWeekly = []; state.claimedQuickWins = [];
+          state.activityLog = []; state.steadyWeekAwarded = {}; state.outcomeCheckIns = {};
+          state.backupDismissedAtPts = 0; state.activeModal = null;
+          writeSnapshotToIDB(null);
+          persistAll(); showToast("Season reset."); render();
+        }
+        else if (action === "close-modal") { state.activeModal = null; state.pendingWeeklySwap = null; render(); }
+        else if (action === "toast-undo" && state.toast?.undoFn) state.toast.undoFn();
+      };
+    });
+  }
+
+  // Hydrate from IndexedDB if localStorage is empty, then boot
+  (async function boot() {
+    if (!localStorage.getItem(STORAGE_PREFIX + "seasonStarted")) {
+      const snap = await readSnapshotFromIDB();
+      if (snap && snap.seasonStarted) {
+        Object.assign(state, snap);
+        persistAll();
+      }
+    }
+    syncCalendarRollover();
+    render();
+  })();
+})();
+</script>
+</body>
+</html>
